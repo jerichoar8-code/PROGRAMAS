@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Aprende Excel, BI y SQL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#1a1c1f;--bg2:#202326;--card:#24272b;--sub:#2d3136;--on:#363b41;--line:#40464d;--bd:#6b727a;--ink:#eceef0;--mut:#b4bbc2;--code:#141618;--str:#e6b98f;--num:#c5b3ec;--com:#94a09a;--ok:#8fd3a9;--warnb:#f2b8a8;--warnt:#2a1510;--badb:#e58b78;
+--excel:#6cc58f;--bi:#e9bd4f;--sql:#82b4f2;--onac:#16181b}
+:root[data-tema=claro]{color-scheme:light;--bg:#fff;--bg2:#f1f2f3;--card:#fff;--sub:#e9ebed;--on:#dfe2e5;--line:#cdd2d6;--bd:#7b838b;--ink:#1a1c1f;--mut:#545b62;--code:#f3f4f5;--str:#98400c;--num:#6540a8;--com:#5a655f;--ok:#0b6a36;--warnb:#fbd9cf;--warnt:#4a1408;--badb:#b3341c;
+--excel:#0b6a36;--bi:#7f5900;--sql:#1b59b0;--onac:#fff}
+[data-area=excel]{--ac:var(--excel)}[data-area=bi]{--ac:var(--bi)}[data-area=sql]{--ac:var(--sql)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--bd) transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ac,var(--sql))}
+:focus-visible{outline:3px solid var(--ac,var(--sql));outline-offset:2px}
+code,pre,.mono{font-family:"Cascadia Code","JetBrains Mono",Consolas,Menlo,"Roboto Mono",monospace}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--bd);border-radius:8px;background:transparent;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--on)}
+.pri{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:700}.pri:hover{background:var(--ac);filter:brightness(1.1)}
+.barra{display:block;height:6px;border-radius:3px;background:var(--on);overflow:hidden}.barra i{display:block;height:100%;background:var(--ac);transition:width .25s}
+
+/* inicio */
+#inicio{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:clamp(18px,3vw,32px);padding:clamp(20px,4vw,44px) max(16px,5vw)}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cab .btn{flex:none}.cab h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;text-wrap:balance}
+.puertas{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-height:760px}
+.puerta{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink);text-decoration:none}
+.puerta:hover{box-shadow:0 0 0 2px var(--ac)}
+.puerta>b{background:var(--ac);color:var(--onac);padding:8px 20px;font-size:14px;font-weight:600}
+.puerta>div{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:26px 22px}
+.puerta pre{margin:0;font-size:clamp(14px,1.45vw,19px);line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.puerta strong{display:block;font-size:clamp(40px,5.4vw,66px);line-height:1;color:var(--ac);margin-bottom:12px}
+.dos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px}
+
+/* sección */
+#seccion{display:flex;align-items:flex-start}
+#lado{flex:0 0 264px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg2);padding:14px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+#lado .volver{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:600}
+#lado .av{padding:0 10px;display:grid;gap:8px}
+#arbol>div{display:grid;gap:8px}
+.gr{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:8px;background:var(--sub);text-align:left}
+.gr:hover,.gr[aria-expanded=false]:has(+.hijos .act){background:var(--on)}
+.gr b{flex:1}.gr span{font-size:14px;color:var(--mut)}.gr svg{flex:none;transition:transform .15s}.gr[aria-expanded=true] svg{transform:rotate(90deg)}
+.hijos{padding:4px 0 8px}
+#retraer{flex:none;font-size:15px}
+#lado nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:4px 10px 4px 20px;font-size:14px;line-height:1.3;color:var(--ink);text-decoration:none;border-radius:6px;overflow-wrap:anywhere}
+#lado nav a:hover{background:var(--sub)}#lado nav a.act{background:var(--on)}
+#lado nav a.ok::after{content:"listo";font-size:13px;color:var(--ok);flex:none}
+#lado{padding-bottom:0}#lado .pri{position:sticky;bottom:14px;margin:auto 0 14px;flex:none;box-shadow:0 0 0 14px var(--bg2)}#lado .pri:hover{background:var(--ac)}
+#cerrarLado{display:none}
+#cuerpo{flex:1}
+#tabs{display:flex;background:var(--code)}
+#tabs a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;border-top:3px solid transparent}
+#tabs a:hover{background:var(--sub)}
+#tabs a[aria-current]{background:var(--bg);border-top-color:var(--ac)}
+#mando{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 28px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+#mando h1{font-size:26px;color:var(--ac);line-height:1}
+#q{flex:1 1 200px;min-height:44px;padding:0 14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);font-size:16px}
+#q::placeholder{color:var(--mut);opacity:1}
+.niv{display:flex;gap:8px}
+.niv button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--sub);font-weight:600;white-space:nowrap}
+.niv button:hover{background:var(--on)}
+.niv button[aria-pressed=true]{background:var(--ac);color:var(--onac)}
+#util{display:flex;flex-wrap:wrap;gap:10px;padding:16px 28px 0}
+#lista{padding:20px 28px 48px;display:grid;gap:30px}
+#lista h2{font-size:24px;margin-bottom:14px}#lista h2 span{font-weight:400;font-size:16px;color:var(--mut)}
+.rej{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.t{display:flex;flex-direction:column;gap:12px;background:var(--card);border-radius:12px;padding:18px;box-shadow:0 0 0 1px var(--line);scroll-margin-top:calc(var(--mh,80px) + 14px)}
+.t.luz{box-shadow:0 0 0 3px var(--ac)}
+.t header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.t h3{font-size:20px;line-height:1.2;color:var(--ac);overflow-wrap:anywhere}
+.t h3 small{display:block;margin-top:4px;font:14px/1.3 "Segoe UI",system-ui,sans-serif;color:var(--mut)}
+.eti{flex:none;font-size:14px;background:var(--on);padding:4px 10px;border-radius:6px}
+.rot{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.sin{font-size:14px;line-height:1.5;color:var(--mut);overflow-wrap:anywhere}
+.t pre,.preg pre{margin:6px 0 0;background:var(--code);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.k{color:var(--ac);font-weight:600}.s{color:var(--str)}.n{color:var(--num)}.c{color:var(--com)}
+.res{font-size:20px;font-weight:700;line-height:1.3}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--on);font-weight:600}tr:last-child td{border-bottom:0}
+.r{text-align:right;font-variant-numeric:tabular-nums}.nul{color:var(--mut);font-style:italic}
+.con{font-size:15px}.dif{font-size:15px;color:var(--mut)}
+.con b,.dif b{color:var(--ink)}
+.ale{background:var(--warnb);color:var(--warnt);padding:10px 14px;border-radius:8px;font-weight:700}
+.lig{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:15px}
+.lig a{display:inline-flex;align-items:center;min-height:32px;font-weight:600}
+.t footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.t label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac);margin:0}
+#nada{padding:40px 0;display:grid;gap:14px;justify-items:start}
+#abajo{display:none}
+
+@media(min-width:1100px){
+ .rail #lado{flex-basis:104px;padding-left:10px;padding-right:10px;overflow:visible}
+ .rail #lado .av,.rail #arbol{display:none}
+ .rail #lado .btn,.rail #lado .volver{white-space:normal;line-height:1.2;padding:8px 6px;justify-content:center;text-align:center;font-size:14px;min-height:52px}
+}
+
+/* práctica */
+#quiz{padding:24px 28px 60px;max-width:860px;display:grid;gap:20px}
+#quiz h2{font-size:26px;line-height:1.2}
+.preg{display:grid;gap:14px}
+.preg .caso{font-size:20px;line-height:1.4;font-weight:600}
+.ops{display:grid;gap:10px}
+.ops button{display:flex;gap:12px;align-items:center;text-align:left;min-height:54px;padding:10px 16px;border:1px solid var(--bd);border-radius:8px;background:var(--card);line-height:1.35}
+.ops button:not(:disabled):hover{background:var(--sub);border-color:var(--ac)}
+.ops button:disabled{cursor:default;color:var(--ink)}
+.ops button b{flex:none;width:1.2em;color:var(--mut)}
+.ops .bien{border:2px solid var(--ok)}.ops .mal{border:2px solid var(--badb)}
+.ops em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;flex:none}
+.exp{background:var(--bg2);border-radius:8px;padding:16px;display:grid;gap:8px}
+.exp strong{font-size:18px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nota{font-size:64px;font-weight:700;line-height:1;color:var(--ac)}
+.fallos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fallos li{background:var(--card);box-shadow:0 0 0 1px var(--line);border-radius:8px;padding:12px 16px}
+.fallos a{font-weight:700}
+
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0;width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+#dDatos>div{padding:18px;display:grid;gap:16px}
+#dDatos h3{font-size:17px;margin-bottom:6px}
+#dDatos td,#dDatos th{padding:5px 10px;font-size:14px;white-space:nowrap}
+#aviso{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:600;z-index:30;pointer-events:none;opacity:0;transition:opacity .15s}#aviso.ver{opacity:1}
+#telon{display:none}
+
+@media(min-width:1560px){.rej{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1099px){
+ #lado{position:fixed;z-index:20;inset:0 auto 0 0;width:min(340px,86vw);visibility:hidden;transform:translateX(-100%);transition:transform .18s,visibility .18s}
+ #lado.ab{transform:none;visibility:visible}
+ #lado.ab~#telon{display:block;position:fixed;inset:0;z-index:15;background:rgb(0 0 0/.6)}
+ #lado nav a{min-height:44px;font-size:15px}#retraer{display:none}#cerrarLado{display:block;position:sticky;top:0;z-index:1;background:var(--bg2);flex:none}#lado .pri,#lado .volver{display:none}
+ #abajo{display:flex;gap:10px;position:fixed;z-index:10;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg2);border-top:1px solid var(--line)}
+ #abajo>*{flex:1 1 0;min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 6px;text-decoration:none;color:var(--ink);text-align:center;white-space:normal;line-height:1.15}#abajo .pri{color:var(--onac)}
+ #lista,#quiz{padding-bottom:110px}
+ #mando .niv{flex:1 1 100%}
+}
+@media(max-width:999px) and (orientation:portrait){.puertas{grid-template-columns:minmax(0,1fr);max-height:none}.puerta pre{font-size:18px}.puerta pre .mas{display:none}}
+@media(max-width:699px){
+ .puertas{grid-template-columns:minmax(0,1fr);gap:14px;max-height:none}
+ .puerta>div{padding:14px 18px 18px;gap:12px}.puerta pre{font-size:14px;line-height:1.5}.puerta strong{font-size:40px;margin-bottom:8px}
+ .puerta pre .mas{display:none}
+ #tabs a{flex:1;padding:0 4px;font-size:13.5px}
+ #mando{padding:10px 16px}#util{padding:14px 16px 0}#lista,#quiz{padding-left:16px;padding-right:16px;padding-top:18px}
+ #mando .niv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .niv button{padding:4px 0;font-size:14px;line-height:1.2}.niv button span{display:block}
+ .rej{grid-template-columns:minmax(0,1fr)}.t{padding:16px}
+ #util .btn{flex:1 1 auto;padding:0 10px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{#lado,#tabs,#mando,#util,#abajo,.t footer{display:none!important}}
+</style>
+</head>
+<body>
+<main id="inicio" hidden>
+  <div class="cab"><h1>Aprende Excel, BI y SQL</h1><button class="btn tema" type="button"></button></div>
+  <div class="puertas" id="puertas"></div>
+</main>
+<div id="seccion" hidden>
+  <aside id="lado" aria-label="Índice de términos">
+    <button class="btn" id="retraer" type="button" aria-controls="arbol"></button>
+    <a class="volver" href="#/">Volver al inicio</a>
+    <button class="btn" id="cerrarLado" type="button">Cerrar lista</button>
+    <div class="av"><span id="avTxt"></span><span class="barra"><i id="avBar"></i></span></div>
+    <nav id="arbol"></nav>
+    <button class="btn pri practicar" type="button">Practicar</button>
+  </aside>
+  <div id="telon"></div>
+  <div id="cuerpo">
+    <nav id="tabs" class="mono" aria-label="Temas"></nav>
+    <div id="mando">
+      <h1 id="titulo"></h1>
+      <input id="q" type="search" placeholder="Buscar por nombre, descripción o uso" aria-label="Buscar término" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="niv" id="niveles" role="group" aria-label="Nivel"></div>
+    </div>
+    <div id="util">
+      <button class="btn" id="verDatos" type="button">Ver datos de ejemplo</button>
+      <button class="btn" id="sep" type="button"></button>
+      <button class="btn tema" type="button"></button>
+    </div>
+    <main id="lista"></main>
+    <main id="quiz" hidden></main>
+  </div>
+  <div id="abajo"><a class="btn" href="#/">Volver al inicio</a><button class="btn" id="abrirLado" type="button">Lista</button><button class="btn pri practicar" type="button">Practicar</button></div>
+</div>
+<dialog id="dDatos" aria-labelledby="dT"><div></div></dialog>
+<div id="aviso" role="status"></div>
+
+<script>
+const DATOS = {
+  ordenes: [
+    ["oc","fecha","proveedor","producto","cantidad","precio","total","estado","entrega"],
+    ["OC-101","2026-03-02","Agro Sur","Urea",100,12,1200,"Recibida","2026-03-09"],
+    ["OC-102","2026-03-05","Riegos Ica","Manguera",50,17,850,"Pendiente",null],
+    ["OC-103","2026-03-10","Agro Sur","Potasio",30,15,450,"Recibida","2026-03-20"],
+    ["OC-104","2026-04-06","Envases Perú","Caja",1000,2,2000,"Recibida","2026-04-10"],
+    ["OC-105","2026-04-15","Riegos Ica","Válvula",20,30,600,"Pendiente",null]],
+  stock: [["producto","stock","minimo"],["Urea",40,100],["Manguera",80,50],["Potasio",25,60],["Caja",500,300],["Guantes",200,50]],
+  proveedores: [["nombre","ciudad","dias_credito"],["Agro Sur","Ica",30],["Riegos Ica","Ica",15],["Envases Perú","Lima",45],["Fertimax","Lima",30]]
+};
+
+/* Para agregar un término, copia un bloque { ... } y cambia sus textos.
+   area: excel | bi | sql      nivel: basico | intermedio | avanzado
+   resultado: un texto, o una tabla [["col1","col2"],["a",1]]
+   Opcionales: caso (qué se pide), difiere (cambios en MySQL/PostgreSQL), alerta */
+const TERMINOS = [
+/* ============ EXCEL · BÁSICO ============ */
+{area:"excel",nivel:"basico",nombre:"SUMA",equivalente:"SUM",tipo:"Función",descripcion:"Suma todos los números de un rango.",sintaxis:"=SUMA(número1, [número2], ...)",caso:"Total comprado en las 5 órdenes.",ejemplo:`=SUMA(G2:G6)`,resultado:"5100",consejo:"Los números guardados como texto no se suman y no aparece ningún error."},
+{area:"excel",nivel:"basico",nombre:"PROMEDIO",equivalente:"AVERAGE",tipo:"Función",descripcion:"Calcula la media de un grupo de números.",sintaxis:"=PROMEDIO(número1, [número2], ...)",caso:"Monto medio por orden.",ejemplo:`=PROMEDIO(G2:G6)`,resultado:"1020",consejo:"Ignora las celdas vacías, pero sí cuenta los ceros."},
+{area:"excel",nivel:"basico",nombre:"MAX",equivalente:"MAX",tipo:"Función",descripcion:"Devuelve el número más alto de un rango.",sintaxis:"=MAX(número1, [número2], ...)",caso:"La orden de mayor monto.",ejemplo:`=MAX(G2:G6)`,resultado:"2000",consejo:"Con fechas te da la más reciente."},
+{area:"excel",nivel:"basico",nombre:"MIN",equivalente:"MIN",tipo:"Función",descripcion:"Devuelve el número más bajo de un rango.",sintaxis:"=MIN(número1, [número2], ...)",caso:"La orden de menor monto.",ejemplo:`=MIN(G2:G6)`,resultado:"450",consejo:"Si hay un cero en el rango, ese será el resultado. Revisa que no sea un dato faltante."},
+{area:"excel",nivel:"basico",nombre:"CONTAR",equivalente:"COUNT",tipo:"Función",descripcion:"Cuenta solo las celdas que tienen números o fechas.",sintaxis:"=CONTAR(valor1, [valor2], ...)",caso:"Cuántas órdenes ya tienen fecha de entrega.",ejemplo:`=CONTAR(I2:I6)`,resultado:"3",consejo:"Si la fecha está escrita como texto, no la cuenta."},
+{area:"excel",nivel:"basico",nombre:"CONTARA",equivalente:"COUNTA",tipo:"Función",descripcion:"Cuenta las celdas que no están vacías, sean texto o número.",sintaxis:"=CONTARA(valor1, [valor2], ...)",caso:"Cuántos códigos de orden hay en la lista.",ejemplo:`=CONTARA(A2:A6)`,resultado:"5",consejo:"Una celda con un espacio parece vacía, pero se cuenta."},
+{area:"excel",nivel:"basico",nombre:"SI",equivalente:"IF",tipo:"Función",descripcion:"Devuelve un valor si la condición se cumple y otro si no.",sintaxis:"=SI(condición, si_verdadero, si_falso)",caso:"¿Hay que comprar urea? Stock 40, mínimo 100.",ejemplo:`=SI(L2<M2, "Comprar", "OK")`,resultado:"Comprar",consejo:"Los textos van entre comillas. Los números, no."},
+{area:"excel",nivel:"basico",nombre:"Y",equivalente:"AND",tipo:"Función",descripcion:"Es VERDADERO solo si se cumplen todas las condiciones.",sintaxis:"=Y(condición1, condición2, ...)",caso:"Priorizar la OC-102 si está pendiente y además supera 800.",ejemplo:`=SI(Y(H3="Pendiente", G3>800), "Priorizar", "Normal")`,resultado:"Priorizar",consejo:"Casi siempre va dentro de un SI."},
+{area:"excel",nivel:"basico",nombre:"O",equivalente:"OR",tipo:"Función",descripcion:"Es VERDADERO si se cumple al menos una de las condiciones.",sintaxis:"=O(condición1, condición2, ...)",caso:"Revisar la OC-103 si es de Agro Sur o si supera 1000.",ejemplo:`=SI(O(C4="Agro Sur", G4>1000), "Revisar", "Normal")`,resultado:"Revisar",consejo:"Repite la celda en cada condición: O(C4=\"A\", C4=\"B\")."},
+{area:"excel",nivel:"basico",nombre:"REDONDEAR",equivalente:"ROUND",tipo:"Función",descripcion:"Ajusta un número a la cantidad de decimales que indiques.",sintaxis:"=REDONDEAR(número, decimales)",caso:"Dividir los 1200 de la OC-101 en 7 cuotas, con 2 decimales.",ejemplo:`=REDONDEAR(G2/7, 2)`,resultado:"171.43",consejo:"Cambiar el formato solo oculta decimales. Esta función sí cambia el valor."},
+{area:"excel",nivel:"basico",nombre:"HOY",equivalente:"TODAY",tipo:"Función",descripcion:"Devuelve la fecha actual y se actualiza sola cada día.",sintaxis:"=HOY()",caso:"Días que lleva abierta la OC-102, emitida el 05/03/2026.",ejemplo:`=HOY()-B3`,resultado:"10 (si hoy fuera 15/03/2026)",consejo:"Si ves una fecha en vez de un número, cambia el formato de la celda a General."},
+{area:"excel",nivel:"basico",nombre:"CONCATENAR",equivalente:"CONCATENATE",tipo:"Función",descripcion:"Une varios textos en una sola celda, uno por uno.",sintaxis:"=CONCATENAR(texto1, [texto2], ...)",caso:"Etiqueta con el código y el proveedor.",ejemplo:`=CONCATENAR(A2, " - ", C2)`,resultado:"OC-101 - Agro Sur",consejo:"Con & es más corto: =A2&\" - \"&C2."},
+{area:"excel",nivel:"basico",nombre:"IZQUIERDA",equivalente:"LEFT",tipo:"Función",descripcion:"Toma los primeros caracteres de un texto.",sintaxis:"=IZQUIERDA(texto, [cantidad])",caso:"Obtener el prefijo del código de orden.",ejemplo:`=IZQUIERDA(A2, 2)`,resultado:"OC",consejo:"Si no pones cantidad, toma solo 1 carácter."},
+{area:"excel",nivel:"basico",nombre:"DERECHA",equivalente:"RIGHT",tipo:"Función",descripcion:"Toma los últimos caracteres de un texto.",sintaxis:"=DERECHA(texto, [cantidad])",caso:"Obtener el correlativo del código de orden.",ejemplo:`=DERECHA(A2, 3)`,resultado:"101",consejo:"El resultado es texto. Usa VALOR() si necesitas calcular con él."},
+{area:"excel",nivel:"basico",nombre:"ESPACIOS",equivalente:"TRIM",tipo:"Función",descripcion:"Limpia un texto: deja un solo espacio entre palabras y ninguno en los extremos.",sintaxis:"=ESPACIOS(texto)",caso:"Corregir un proveedor mal digitado.",ejemplo:`=ESPACIOS("  Agro   Sur ")`,resultado:"Agro Sur",consejo:"Úsala antes de buscar: un espacio de más hace fallar la coincidencia."},
+{area:"excel",nivel:"basico",nombre:"Referencias con $",equivalente:"Absolute reference",tipo:"Concepto",descripcion:"Fija la fila o la columna para que no cambie al copiar la fórmula.",sintaxis:"$A$1 fija todo · A$1 fija la fila · $A1 fija la columna",caso:"Qué parte del total es cada orden, copiando la fórmula hacia abajo.",ejemplo:`=G2/SUMA(G$2:G$6)`,resultado:"23.5 % (OC-101)",consejo:"Con F4 alternas entre los tipos de referencia mientras escribes."},
+/* ============ EXCEL · INTERMEDIO ============ */
+{area:"excel",nivel:"intermedio",nombre:"BUSCARV",equivalente:"VLOOKUP",tipo:"Función",descripcion:"Busca en la primera columna de una tabla y trae el dato de otra columna según su número.",sintaxis:"=BUSCARV(valor, tabla, núm_columna, FALSO)",caso:"Total de la OC-103.",ejemplo:`=BUSCARV("OC-103", A2:G6, 7, FALSO)`,resultado:"450",consejo:"Sin FALSO al final puede traer un dato parecido, pero equivocado."},
+{area:"excel",nivel:"intermedio",nombre:"BUSCARX",equivalente:"XLOOKUP",tipo:"Función",descripcion:"Busca en una columna y devuelve de otra, hacia cualquier lado, con texto propio si no encuentra.",sintaxis:"=BUSCARX(valor, buscar_en, devolver, [si_no_encuentra])",caso:"Ciudad del proveedor de la OC-101.",ejemplo:`=BUSCARX(C2, O2:O5, P2:P5, "No existe")`,resultado:"Ica",consejo:"Los dos rangos deben tener el mismo tamaño. Necesita Excel 2021 o Microsoft 365."},
+{area:"excel",nivel:"intermedio",nombre:"INDICE + COINCIDIR",equivalente:"INDEX + MATCH",tipo:"Función",descripcion:"Una ubica la posición del dato y la otra trae el valor de esa posición. Sirve en cualquier versión.",sintaxis:"=INDICE(devolver, COINCIDIR(valor, buscar_en, 0))",caso:"Qué orden compró cajas (el código está a la izquierda del producto).",ejemplo:`=INDICE(A2:A6, COINCIDIR("Caja", D2:D6, 0))`,resultado:"OC-104",consejo:"El 0 final pide coincidencia exacta. No lo olvides."},
+{area:"excel",nivel:"intermedio",nombre:"SI.ERROR",equivalente:"IFERROR",tipo:"Función",descripcion:"Muestra un valor alterno cuando una fórmula falla.",sintaxis:"=SI.ERROR(fórmula, valor_si_error)",caso:"Buscar una orden que no existe sin que salga #N/D.",ejemplo:`=SI.ERROR(BUSCARV("OC-999", A2:G6, 7, FALSO), "No existe")`,resultado:"No existe",consejo:"Oculta todos los errores, también los de escritura. Agrégala cuando la fórmula ya funcione."},
+{area:"excel",nivel:"intermedio",nombre:"SUMAR.SI.CONJUNTO",equivalente:"SUMIFS",tipo:"Función",descripcion:"Suma solo las filas que cumplen una o más condiciones.",sintaxis:"=SUMAR.SI.CONJUNTO(rango_suma, rango1, criterio1, ...)",caso:"Compras ya recibidas de Agro Sur.",ejemplo:`=SUMAR.SI.CONJUNTO(G2:G6, C2:C6, "Agro Sur", H2:H6, "Recibida")`,resultado:"1650",consejo:"El rango que se suma va primero, al revés que en SUMAR.SI."},
+{area:"excel",nivel:"intermedio",nombre:"CONTAR.SI.CONJUNTO",equivalente:"COUNTIFS",tipo:"Función",descripcion:"Cuenta las filas que cumplen una o más condiciones.",sintaxis:"=CONTAR.SI.CONJUNTO(rango1, criterio1, ...)",caso:"Órdenes pendientes por más de 700.",ejemplo:`=CONTAR.SI.CONJUNTO(H2:H6, "Pendiente", G2:G6, ">700")`,resultado:"1",consejo:"El operador va entre comillas. Con celda sería \">\"&A1."},
+{area:"excel",nivel:"intermedio",nombre:"PROMEDIO.SI.CONJUNTO",equivalente:"AVERAGEIFS",tipo:"Función",descripcion:"Calcula la media solo de las filas que cumplen tus condiciones.",sintaxis:"=PROMEDIO.SI.CONJUNTO(rango_promedio, rango1, criterio1, ...)",caso:"Monto medio de las órdenes de Riegos Ica.",ejemplo:`=PROMEDIO.SI.CONJUNTO(G2:G6, C2:C6, "Riegos Ica")`,resultado:"725",consejo:"Si ninguna fila cumple, da #¡DIV/0!."},
+{area:"excel",nivel:"intermedio",nombre:"TEXTO",equivalente:"TEXT",tipo:"Función",descripcion:"Convierte un número o una fecha en texto con el formato que elijas.",sintaxis:"=TEXTO(valor, formato)",caso:"Crear el código de la orden número 7 con ceros a la izquierda.",ejemplo:`="OC-"&TEXTO(7, "000")`,resultado:"OC-007",consejo:"En fechas, el año puede ser \"aaaa\" o \"yyyy\" según el idioma de tu Excel."},
+{area:"excel",nivel:"intermedio",nombre:"EXTRAE",equivalente:"MID",tipo:"Función",descripcion:"Toma caracteres del medio de un texto, desde la posición que indiques.",sintaxis:"=EXTRAE(texto, posición_inicial, cantidad)",caso:"Sacar el número de la orden desde el 4.º carácter.",ejemplo:`=EXTRAE(A2, 4, 3)`,resultado:"101",consejo:"La primera posición es 1, no 0."},
+{area:"excel",nivel:"intermedio",nombre:"FIN.MES",equivalente:"EOMONTH",tipo:"Función",descripcion:"Devuelve el último día de un mes, sumando o restando meses.",sintaxis:"=FIN.MES(fecha, meses)",caso:"Cierre del mes en que se emitió la OC-101.",ejemplo:`=FIN.MES(B2, 0)`,resultado:"31/03/2026",consejo:"Si ves un número como 46112, dale formato de fecha a la celda."},
+{area:"excel",nivel:"intermedio",nombre:"DIAS.LAB",equivalente:"NETWORKDAYS",tipo:"Función",descripcion:"Cuenta los días hábiles entre dos fechas, de lunes a viernes.",sintaxis:"=DIAS.LAB(inicio, fin, [feriados])",caso:"Días hábiles que tardó la OC-101: del 02/03 al 09/03.",ejemplo:`=DIAS.LAB(B2, I2)`,resultado:"6",consejo:"Cuenta el día de inicio y el de fin. Pasa tus feriados como tercer dato."},
+{area:"excel",nivel:"intermedio",nombre:"UNIRCADENAS",equivalente:"TEXTJOIN",tipo:"Función",descripcion:"Une los textos de todo un rango con un separador.",sintaxis:"=UNIRCADENAS(separador, ignorar_vacías, rango)",caso:"Lista de proveedores en una sola celda.",ejemplo:`=UNIRCADENAS(", ", VERDADERO, O2:O5)`,resultado:"Agro Sur, Riegos Ica, Envases Perú, Fertimax",consejo:"VERDADERO evita separadores repetidos cuando hay celdas vacías."},
+{area:"excel",nivel:"intermedio",nombre:"SUMAPRODUCTO",equivalente:"SUMPRODUCT",tipo:"Función",descripcion:"Multiplica fila por fila dos o más rangos y suma los resultados.",sintaxis:"=SUMAPRODUCTO(rango1, [rango2], ...)",caso:"Cantidad por precio de todas las órdenes, sin columna auxiliar.",ejemplo:`=SUMAPRODUCTO(E2:E6, F2:F6)`,resultado:"5100",consejo:"Los rangos deben tener el mismo tamaño o dará #¡VALOR!."},
+{area:"excel",nivel:"intermedio",nombre:"Tablas dinámicas",equivalente:"PivotTable",tipo:"Herramienta",descripcion:"Resume miles de filas por grupos arrastrando campos, sin escribir fórmulas.",sintaxis:"Insertar > Tabla dinámica > arrastra campos",caso:"Total comprado por proveedor.",ejemplo:`Filas:   Proveedor
+Valores: Suma de Total`,resultado:[["Proveedor","Suma de Total"],["Agro Sur",1650],["Envases Perú",2000],["Riegos Ica",1450],["Total general",5100]],consejo:"No se actualiza sola: clic derecho > Actualizar cuando cambien los datos."},
+/* ============ EXCEL · AVANZADO ============ */
+{area:"excel",nivel:"avanzado",nombre:"FILTRAR",equivalente:"FILTER",tipo:"Función",descripcion:"Devuelve todas las filas que cumplen una condición y se actualiza sola.",sintaxis:"=FILTRAR(datos, condición, [si_vacío])",caso:"Códigos de las órdenes pendientes.",ejemplo:`=FILTRAR(A2:A6, H2:H6="Pendiente", "Sin datos")`,resultado:[["Resultado"],["OC-102"],["OC-105"]],consejo:"Deja libres las celdas de abajo o verás #¡DESBORDAMIENTO!."},
+{area:"excel",nivel:"avanzado",nombre:"UNICOS",equivalente:"UNIQUE",tipo:"Función",descripcion:"Devuelve la lista de valores sin repetir.",sintaxis:"=UNICOS(rango)",caso:"Proveedores a los que ya se les compró.",ejemplo:`=UNICOS(C2:C6)`,resultado:[["Resultado"],["Agro Sur"],["Riegos Ica"],["Envases Perú"]],consejo:"\"Agro Sur\" y \"Agro Sur \" cuentan como distintos. Limpia antes con ESPACIOS."},
+{area:"excel",nivel:"avanzado",nombre:"ORDENAR",equivalente:"SORT",tipo:"Función",descripcion:"Devuelve un rango en orden ascendente o descendente, sin mover el original.",sintaxis:"=ORDENAR(rango, [columna], [1 o -1])",caso:"Montos de mayor a menor.",ejemplo:`=ORDENAR(G2:G6, 1, -1)`,resultado:[["Resultado"],[2000],[1200],[850],[600],[450]],consejo:"1 es ascendente y -1 descendente."},
+{area:"excel",nivel:"avanzado",nombre:"SECUENCIA",equivalente:"SEQUENCE",tipo:"Función",descripcion:"Genera una serie de números o fechas con el salto que indiques.",sintaxis:"=SECUENCIA(filas, [columnas], [inicio], [paso])",caso:"4 entregas semanales desde el 02/03/2026.",ejemplo:`=SECUENCIA(4, 1, B2, 7)`,resultado:[["Resultado"],["02/03/2026"],["09/03/2026"],["16/03/2026"],["23/03/2026"]],consejo:"Devuelve números: aplica formato de fecha al resultado."},
+{area:"excel",nivel:"avanzado",nombre:"LET",equivalente:"LET",tipo:"Función",descripcion:"Pone nombre a cálculos dentro de una fórmula para no repetirlos.",sintaxis:"=LET(nombre1, valor1, ..., cálculo)",caso:"Participación de Agro Sur en las compras.",ejemplo:`=LET(todo, SUMA(G2:G6),
+  parte, SUMAR.SI.CONJUNTO(G2:G6, C2:C6, "Agro Sur"),
+  parte/todo)`,resultado:"32.4 %",consejo:"No uses nombres que parezcan celdas, como A1 o T2."},
+{area:"excel",nivel:"avanzado",nombre:"LAMBDA",equivalente:"LAMBDA",tipo:"Función",descripcion:"Crea tu propia función reutilizable, sin macros.",sintaxis:"=LAMBDA(parámetro, cálculo)(valor)",caso:"Función que agrega el IGV de 18 % a un monto.",ejemplo:`=LAMBDA(monto, monto+monto*18%)(G2)`,resultado:"1416",consejo:"Guárdala en Fórmulas > Administrador de nombres para usarla como =CON_IGV(G2)."},
+{area:"excel",nivel:"avanzado",nombre:"BYROW",equivalente:"BYROW",tipo:"Función",descripcion:"Aplica un cálculo a cada fila de un rango y devuelve un resultado por fila.",sintaxis:"=BYROW(rango, LAMBDA(fila, cálculo))",caso:"Cantidad por precio de cada orden con una sola fórmula.",ejemplo:`=BYROW(E2:F6, LAMBDA(fila, PRODUCTO(fila)))`,resultado:[["Resultado"],[1200],[850],[450],[2000],[600]],consejo:"El cálculo debe devolver un solo valor por fila."},
+{area:"excel",nivel:"avanzado",nombre:"REDUCE",equivalente:"REDUCE",tipo:"Función",descripcion:"Recorre una lista y va acumulando hasta quedar un solo valor.",sintaxis:"=REDUCE(inicial, rango, LAMBDA(acum, valor, cálculo))",caso:"Acumular solo las órdenes mayores a 1000.",ejemplo:`=REDUCE(0, G2:G6, LAMBDA(acum, x, SI(x>1000, acum+x, acum)))`,resultado:"3200",consejo:"Para sumas simples con condición basta SUMAR.SI.CONJUNTO."},
+{area:"excel",nivel:"avanzado",nombre:"APILARV",equivalente:"VSTACK",tipo:"Función",descripcion:"Junta varios rangos uno debajo del otro.",sintaxis:"=APILARV(rango1, rango2, ...)",caso:"Una lista única con los productos comprados y los del almacén.",ejemplo:`=UNICOS(APILARV(D2:D6, K2:K6))`,resultado:[["Resultado"],["Urea"],["Manguera"],["Potasio"],["Caja"],["Válvula"],["Guantes"]],consejo:"Las columnas de cada rango deben estar en el mismo orden."},
+{area:"excel",nivel:"avanzado",nombre:"DIVIDIRTEXTO",equivalente:"TEXTSPLIT",tipo:"Función",descripcion:"Separa un texto en varias celdas según un delimitador.",sintaxis:"=DIVIDIRTEXTO(texto, delim_columnas, [delim_filas])",caso:"Separar los datos de un proveedor pegados en una celda.",ejemplo:`=DIVIDIRTEXTO("Agro Sur;Ica;30", ";")`,resultado:[["Col 1","Col 2","Col 3"],["Agro Sur","Ica","30"]],consejo:"Todo sale como texto, incluso el 30."},
+{area:"excel",nivel:"avanzado",nombre:"INDIRECTO",equivalente:"INDIRECT",tipo:"Función",descripcion:"Convierte un texto como \"G2:G4\" en una referencia real.",sintaxis:"=INDIRECTO(texto_referencia)",caso:"Sumar desde G2 hasta la fila que tú indiques, aquí la 4.",ejemplo:`=SUMA(INDIRECTO("G2:G"&4))`,resultado:"2500",consejo:"Se recalcula siempre y puede volver lento el archivo."},
+{area:"excel",nivel:"avanzado",nombre:"DESREF",equivalente:"OFFSET",tipo:"Función",descripcion:"Crea un rango desplazado desde una celda, con el alto y ancho que pidas.",sintaxis:"=DESREF(celda, filas, columnas, [alto], [ancho])",caso:"Sumar las 3 últimas órdenes.",ejemplo:`=SUMA(DESREF(G2, 2, 0, 3, 1))`,resultado:"3050",consejo:"También recalcula siempre. Una Tabla de Excel suele ser mejor opción."},
+{area:"excel",nivel:"avanzado",nombre:"AGREGAR",equivalente:"AGGREGATE",tipo:"Función",descripcion:"Suma, cuenta o busca el k-ésimo valor ignorando errores o filas ocultas.",sintaxis:"=AGREGAR(núm_función, opción, rango, [k])",caso:"Segundo monto más alto entre las órdenes recibidas.",ejemplo:`=AGREGAR(14, 6, G2:G6/(H2:H6="Recibida"), 2)`,resultado:"1200",consejo:"14 es k-ésimo mayor y 6 ignora errores: así descarta las filas que no cumplen."},
+/* ============ BI · BÁSICO ============ */
+{area:"bi",nivel:"basico",nombre:"Tabla de hechos",equivalente:"Fact table",tipo:"Concepto",descripcion:"Guarda los eventos que mides, una fila por cada uno, con sus cantidades y montos.",sintaxis:"Claves + fechas + números",caso:"La tabla que registra cada compra.",ejemplo:`Ordenes
+  OC, Fecha, Proveedor, Producto,
+  Cantidad, Precio, Total`,resultado:"5 filas: una por orden",consejo:"No mezcles niveles: una fila por orden o una por producto, no ambas."},
+{area:"bi",nivel:"basico",nombre:"Dimensión",equivalente:"Dimension table",tipo:"Concepto",descripcion:"Describe a quién, qué o cuándo. Sirve para filtrar y agrupar.",sintaxis:"Clave única + atributos",caso:"La tabla que describe a cada proveedor.",ejemplo:`Proveedores
+  Proveedor (clave), Ciudad, Credito`,resultado:"4 filas: una por proveedor",consejo:"La clave no se puede repetir. Si se repite, la relación falla."},
+{area:"bi",nivel:"basico",nombre:"Relación",equivalente:"Relationship",tipo:"Concepto",descripcion:"Conecta dos tablas por una columna para que el filtro de una llegue a la otra.",sintaxis:"Tabla[Clave] 1 → * Tabla[Clave]",caso:"Filtrar la ciudad Lima y ver sus compras.",ejemplo:`Proveedores[Proveedor]  1 → *  Ordenes[Proveedor]`,resultado:"Lima: 2000",consejo:"Prefiere uno a varios con filtro en una sola dirección."},
+{area:"bi",nivel:"basico",nombre:"Medida vs. columna calculada",equivalente:"Measure vs. column",tipo:"Concepto",descripcion:"Una se calcula al usarla según los filtros. La otra se guarda fila por fila en la tabla.",sintaxis:"Medida: agrega · Columna: calcula por fila",caso:"El IGV de cada orden y el IGV total.",ejemplo:`// Columna calculada
+IGV = Ordenes[Total] * 0.18
+// Medida
+Total IGV = SUM(Ordenes[Total]) * 0.18`,resultado:[["Cálculo","Valor"],["IGV de OC-101",216],["Total IGV",918]],consejo:"Para porcentajes y totales usa medidas. La columna ocupa memoria."},
+{area:"bi",nivel:"basico",nombre:"Segmentador",equivalente:"Slicer",tipo:"Herramienta",descripcion:"Filtro visible en el informe que el usuario marca con un clic.",sintaxis:"Visualizaciones > Segmentación de datos > campo",caso:"El usuario marca solo lo pendiente.",ejemplo:`Campo: Ordenes[Estado]
+Selección: Pendiente`,resultado:"Total Compras: 1450",consejo:"Usa Sincronizar segmentaciones para que actúe en varias páginas."},
+{area:"bi",nivel:"basico",nombre:"KPI",equivalente:"Key Performance Indicator",tipo:"Concepto",descripcion:"Indicador clave que compara un resultado contra su meta.",sintaxis:"Valor actual + meta + tendencia",caso:"Compras de abril frente a un presupuesto de 3000.",ejemplo:`Valor: [Total Compras]
+Meta:  3000
+Tendencia: Calendario[Mes]`,resultado:"2600 de 3000 (86.7 %)",consejo:"Un número sin meta no dice si vas bien o mal."},
+{area:"bi",nivel:"basico",nombre:"SUM",equivalente:"SUMA",tipo:"DAX",descripcion:"Suma una columna numérica según los filtros activos.",sintaxis:"SUM(Tabla[Columna])",caso:"Medida base con el total comprado.",ejemplo:`Total Compras = SUM(Ordenes[Total])`,resultado:"5100",consejo:"Acepta solo una columna. Para multiplicar antes de sumar usa SUMX."},
+{area:"bi",nivel:"basico",nombre:"AVERAGE",equivalente:"PROMEDIO",tipo:"DAX",descripcion:"Calcula la media de una columna según los filtros activos.",sintaxis:"AVERAGE(Tabla[Columna])",caso:"Monto medio por orden.",ejemplo:`Ticket Promedio = AVERAGE(Ordenes[Total])`,resultado:"1020",consejo:"Es la media por fila. Si quieres la media por proveedor usa AVERAGEX."},
+{area:"bi",nivel:"basico",nombre:"COUNTROWS",equivalente:"Contar filas",tipo:"DAX",descripcion:"Cuenta las filas de una tabla.",sintaxis:"COUNTROWS(Tabla)",caso:"Número de órdenes emitidas.",ejemplo:`N Ordenes = COUNTROWS(Ordenes)`,resultado:"5",consejo:"Es más clara que COUNT y no falla por celdas vacías."},
+{area:"bi",nivel:"basico",nombre:"DISTINCTCOUNT",equivalente:"Contar sin repetir",tipo:"DAX",descripcion:"Cuenta cuántos valores diferentes hay en una columna.",sintaxis:"DISTINCTCOUNT(Tabla[Columna])",caso:"Proveedores con compras.",ejemplo:`Proveedores Activos = DISTINCTCOUNT(Ordenes[Proveedor])`,resultado:"3",consejo:"Si hay vacíos, los cuenta como un valor más."},
+{area:"bi",nivel:"basico",nombre:"DIVIDE",equivalente:"División segura",tipo:"DAX",descripcion:"Divide sin dar error cuando el divisor es cero.",sintaxis:"DIVIDE(numerador, denominador, [alterno])",caso:"Compra media por orden: 5100 entre 5.",ejemplo:`Monto por Orden =
+DIVIDE([Total Compras], COUNTROWS(Ordenes))`,resultado:"1020",consejo:"Prefiérela al signo / en todos tus indicadores."},
+{area:"bi",nivel:"basico",nombre:"IF",equivalente:"SI",tipo:"DAX",descripcion:"Devuelve un valor si la condición se cumple y otro si no.",sintaxis:"IF(condición, si_verdadero, si_falso)",caso:"Avisar si las compras pasan de 5000.",ejemplo:`Alerta =
+IF([Total Compras] > 5000, "Sobre presupuesto", "OK")`,resultado:"Sobre presupuesto",consejo:"Si tienes más de dos casos, SWITCH se lee mejor."},
+{area:"bi",nivel:"basico",nombre:"Quitar duplicados",equivalente:"Table.Distinct",tipo:"Power Query",descripcion:"Deja una sola fila por cada valor repetido de las columnas elegidas.",sintaxis:"Table.Distinct(tabla, {\"Columna\"})",caso:"Dejar una fila por proveedor.",ejemplo:`= Table.Distinct(Ordenes, {"Proveedor"})`,resultado:"3 filas",consejo:"Distingue mayúsculas: pasa antes el texto a un mismo formato."},
+{area:"bi",nivel:"basico",nombre:"Cambiar tipo de dato",equivalente:"Table.TransformColumnTypes",tipo:"Power Query",descripcion:"Define si una columna es fecha, número o texto.",sintaxis:"Table.TransformColumnTypes(tabla, {{\"Col\", type}})",caso:"Preparar la fecha y el total antes de calcular.",ejemplo:`= Table.TransformColumnTypes(Origen,
+  {{"Fecha", type date}, {"Total", type number}})`,resultado:"Fecha queda como fecha y Total como número",consejo:"Si salen errores, usa el cambio de tipo con configuración regional."},
+/* ============ BI · INTERMEDIO ============ */
+{area:"bi",nivel:"intermedio",nombre:"Modelo estrella",equivalente:"Star schema",tipo:"Concepto",descripcion:"Organiza el modelo con los hechos al centro y las dimensiones alrededor.",sintaxis:"Dimensiones 1 → * Hechos",caso:"Modelo de compras simple y rápido.",ejemplo:`Proveedores → Ordenes ← Calendario
+                 ↑
+             Productos`,resultado:"1 tabla de hechos y 3 dimensiones",consejo:"No relaciones dos tablas de hechos entre sí. Conéctalas por una dimensión común."},
+{area:"bi",nivel:"intermedio",nombre:"Tabla calendario",equivalente:"Date table",tipo:"DAX",descripcion:"Tabla con todos los días seguidos, necesaria para comparar periodos.",sintaxis:"CALENDAR(fecha_inicio, fecha_fin)",caso:"Crear los días de 2026 y 2027.",ejemplo:`Calendario =
+CALENDAR(DATE(2026,1,1), DATE(2027,12,31))`,resultado:"730 filas",consejo:"Márcala como tabla de fechas y no dejes días faltantes."},
+{area:"bi",nivel:"intermedio",nombre:"Contexto de fila y de filtro",equivalente:"Row & filter context",tipo:"Concepto",descripcion:"Uno trabaja con la fila actual. El otro, con lo que dejan pasar los filtros del visual.",sintaxis:"Fila: columnas y funciones X · Filtro: medidas",caso:"La misma medida cambia según el proveedor de cada fila del visual.",ejemplo:`// Contexto de fila (columna calculada)
+Importe = Ordenes[Cantidad] * Ordenes[Precio]
+// Contexto de filtro (medida en un visual)
+[Total Compras]`,resultado:[["Proveedor","Total Compras"],["Agro Sur",1650],["Envases Perú",2000],["Riegos Ica",1450]],consejo:"Si un total no cuadra, pregúntate primero qué filtros están activos."},
+{area:"bi",nivel:"intermedio",nombre:"CALCULATE",equivalente:"Calcular con filtros",tipo:"DAX",descripcion:"Evalúa una medida cambiando sus filtros. Es la función central del lenguaje.",sintaxis:"CALCULATE(expresión, filtro1, [filtro2], ...)",caso:"Monto de las órdenes pendientes.",ejemplo:`Pendiente =
+CALCULATE([Total Compras], Ordenes[Estado] = "Pendiente")`,resultado:"1450",consejo:"El filtro nuevo reemplaza al que ya tenía esa columna."},
+{area:"bi",nivel:"intermedio",nombre:"FILTER",equivalente:"FILTRAR",tipo:"DAX",descripcion:"Devuelve una tabla solo con las filas que cumplen una condición.",sintaxis:"FILTER(tabla, condición)",caso:"Compras con cantidad por precio mayor a 1000.",ejemplo:`Compras Grandes =
+CALCULATE([Total Compras],
+  FILTER(Ordenes, Ordenes[Cantidad] * Ordenes[Precio] > 1000))`,resultado:"3200",consejo:"Para una condición simple sobre una columna, ponla directo en CALCULATE: es más rápido."},
+{area:"bi",nivel:"intermedio",nombre:"ALL",equivalente:"Quitar filtros",tipo:"DAX",descripcion:"Ignora todos los filtros de una tabla o columna.",sintaxis:"ALL(Tabla) o ALL(Tabla[Columna])",caso:"Participación de cada proveedor en el total general.",ejemplo:`% del Total =
+DIVIDE([Total Compras],
+  CALCULATE([Total Compras], ALL(Ordenes)))`,resultado:[["Proveedor","% del Total"],["Agro Sur","32.4 %"],["Envases Perú","39.2 %"],["Riegos Ica","28.4 %"]],consejo:"También ignora los segmentadores. Si quieres respetarlos usa ALLSELECTED."},
+{area:"bi",nivel:"intermedio",nombre:"RELATED",equivalente:"Traer de tabla relacionada",tipo:"DAX",descripcion:"Trae un dato desde la dimensión hacia la tabla de hechos usando la relación.",sintaxis:"RELATED(Tabla[Columna])",caso:"Columna con la ciudad del proveedor en cada orden.",ejemplo:`Ciudad = RELATED(Proveedores[Ciudad])`,resultado:"OC-104: Lima",consejo:"Va en columnas calculadas o funciones X. Sin relación entre tablas da error."},
+{area:"bi",nivel:"intermedio",nombre:"SUMX",equivalente:"SUMAPRODUCTO",tipo:"DAX",descripcion:"Recorre una tabla fila por fila, calcula y suma los resultados.",sintaxis:"SUMX(tabla, expresión)",caso:"Cantidad por precio de todas las órdenes.",ejemplo:`Importe Total =
+SUMX(Ordenes, Ordenes[Cantidad] * Ordenes[Precio])`,resultado:"5100",consejo:"Úsala cuando el importe no existe como columna."},
+{area:"bi",nivel:"intermedio",nombre:"SWITCH",equivalente:"Varios SI",tipo:"DAX",descripcion:"Evalúa varios casos en orden y devuelve el primero que se cumple.",sintaxis:"SWITCH(TRUE(), cond1, valor1, ..., otro)",caso:"Clasificar cada orden por monto.",ejemplo:`Nivel = SWITCH(TRUE(),
+  Ordenes[Total] >= 2000, "Alto",
+  Ordenes[Total] >= 800, "Medio",
+  "Bajo")`,resultado:[["OC","Nivel"],["OC-101","Medio"],["OC-102","Medio"],["OC-103","Bajo"],["OC-104","Alto"],["OC-105","Bajo"]],consejo:"El orden importa: escribe primero la condición más exigente."},
+{area:"bi",nivel:"intermedio",nombre:"TOTALYTD",equivalente:"Acumulado del año",tipo:"DAX",descripcion:"Acumula una medida desde el 1 de enero hasta la fecha del visual.",sintaxis:"TOTALYTD(medida, Calendario[Fecha])",caso:"Compras acumuladas por mes en 2026.",ejemplo:`Compras Acumuladas =
+TOTALYTD([Total Compras], Calendario[Fecha])`,resultado:[["Mes","Acumulado"],["Marzo",2500],["Abril",5100]],consejo:"Usa la fecha del calendario, no la de Ordenes."},
+{area:"bi",nivel:"intermedio",nombre:"SAMEPERIODLASTYEAR",equivalente:"Mismo periodo del año anterior",tipo:"DAX",descripcion:"Devuelve las mismas fechas, pero de un año antes.",sintaxis:"SAMEPERIODLASTYEAR(Calendario[Fecha])",caso:"Al ver marzo de 2027, comparar con marzo de 2026.",ejemplo:`Compras Año Anterior =
+CALCULATE([Total Compras],
+  SAMEPERIODLASTYEAR(Calendario[Fecha]))`,resultado:"Marzo 2027 muestra 2500",consejo:"Sale vacío si no tienes datos del año anterior."},
+{area:"bi",nivel:"intermedio",nombre:"Combinar consultas",equivalente:"Merge",tipo:"Power Query",descripcion:"Une dos tablas a lo ancho por una columna en común.",sintaxis:"Table.NestedJoin(t1, {clave}, t2, {clave}, nueva, tipo)",caso:"Agregar los datos del proveedor a cada orden.",ejemplo:`= Table.NestedJoin(Ordenes, {"Proveedor"},
+  Proveedores, {"Proveedor"}, "Prov",
+  JoinKind.LeftOuter)`,resultado:"5 filas y una columna nueva: Prov",consejo:"Luego expande la columna Prov para elegir Ciudad y Credito."},
+{area:"bi",nivel:"intermedio",nombre:"Anexar consultas",equivalente:"Append",tipo:"Power Query",descripcion:"Pone las filas de una tabla debajo de otra.",sintaxis:"Table.Combine({tabla1, tabla2})",caso:"Juntar las órdenes de marzo y de abril.",ejemplo:`= Table.Combine({OrdenesMarzo, OrdenesAbril})`,resultado:"5 filas (3 de marzo + 2 de abril)",consejo:"Los nombres de columna deben ser idénticos o tendrás columnas de más."},
+{area:"bi",nivel:"intermedio",nombre:"Anular dinamización",equivalente:"Unpivot",tipo:"Power Query",descripcion:"Convierte columnas, como los meses, en filas.",sintaxis:"Table.UnpivotOtherColumns(tabla, {fijas}, atributo, valor)",caso:"Un resumen con columnas Mar y Abr pasa a formato de lista.",ejemplo:`= Table.UnpivotOtherColumns(Resumen,
+  {"Proveedor"}, "Mes", "Monto")`,resultado:[["Proveedor","Mes","Monto"],["Riegos Ica","Mar",850],["Riegos Ica","Abr",600]],consejo:"Elige Anular dinamización de otras columnas: así los meses nuevos entran solos."},
+/* ============ BI · AVANZADO ============ */
+{area:"bi",nivel:"avanzado",nombre:"VAR / RETURN",equivalente:"Variables",tipo:"DAX",descripcion:"Guarda cálculos con nombre para ordenar la medida y no repetirlos.",sintaxis:"VAR nombre = expresión RETURN resultado",caso:"Porcentaje del monto que sigue pendiente.",ejemplo:`% Pendiente =
+VAR Pend = CALCULATE([Total Compras],
+  Ordenes[Estado] = "Pendiente")
+VAR Todo = [Total Compras]
+RETURN DIVIDE(Pend, Todo)`,resultado:"28.4 %",consejo:"La variable se calcula una vez donde se define. Un CALCULATE posterior no la cambia."},
+{area:"bi",nivel:"avanzado",nombre:"ALLEXCEPT",equivalente:"Quitar filtros salvo…",tipo:"DAX",descripcion:"Elimina todos los filtros de una tabla menos los de las columnas que indiques.",sintaxis:"ALLEXCEPT(Tabla, Tabla[Columna])",caso:"En cada orden, mostrar el total de su proveedor.",ejemplo:`Total del Proveedor =
+CALCULATE([Total Compras],
+  ALLEXCEPT(Ordenes, Ordenes[Proveedor]))`,resultado:[["OC","Proveedor","Total del Proveedor"],["OC-101","Agro Sur",1650],["OC-103","Agro Sur",1650]],consejo:"La columna que conservas debe estar en el visual para que actúe."},
+{area:"bi",nivel:"avanzado",nombre:"ALLSELECTED",equivalente:"Total de lo seleccionado",tipo:"DAX",descripcion:"Quita los filtros del visual, pero respeta los segmentadores.",sintaxis:"ALLSELECTED(Tabla)",caso:"Participación con el segmentador en Recibida (3650 en total).",ejemplo:`% de lo Visible =
+DIVIDE([Total Compras],
+  CALCULATE([Total Compras], ALLSELECTED(Ordenes)))`,resultado:[["Proveedor","% de lo Visible"],["Agro Sur","45.2 %"],["Envases Perú","54.8 %"]],consejo:"Es la correcta cuando el usuario espera que lo visible sume 100 %."},
+{area:"bi",nivel:"avanzado",nombre:"KEEPFILTERS",equivalente:"Conservar filtros",tipo:"DAX",descripcion:"Suma un filtro al que ya existe, en lugar de reemplazarlo.",sintaxis:"CALCULATE(medida, KEEPFILTERS(condición))",caso:"Mostrar Agro Sur solo en su propia fila.",ejemplo:`Solo Agro Sur =
+CALCULATE([Total Compras],
+  KEEPFILTERS(Ordenes[Proveedor] = "Agro Sur"))`,resultado:[["Proveedor","Solo Agro Sur"],["Agro Sur",1650],["Envases Perú","(vacío)"],["Riegos Ica","(vacío)"]],consejo:"Sin esta función, 1650 aparecería en todas las filas."},
+{area:"bi",nivel:"avanzado",nombre:"USERELATIONSHIP",equivalente:"Activar relación",tipo:"DAX",descripcion:"Activa una relación inactiva solo para ese cálculo.",sintaxis:"USERELATIONSHIP(Tabla[Col], Otra[Col])",caso:"Compras por mes de entrega en vez de mes de emisión.",ejemplo:`Compras por Entrega =
+CALCULATE([Total Compras],
+  USERELATIONSHIP(Ordenes[Entrega], Calendario[Fecha]))`,resultado:[["Mes de entrega","Total"],["Marzo",1650],["Abril",2000]],consejo:"La relación debe existir en el modelo, aunque sea como línea punteada."},
+{area:"bi",nivel:"avanzado",nombre:"RANKX",equivalente:"JERARQUIA",tipo:"DAX",descripcion:"Asigna un puesto a cada elemento según una medida.",sintaxis:"RANKX(ALL(Tabla[Columna]), medida)",caso:"Ranking de proveedores por compras.",ejemplo:`Puesto =
+RANKX(ALL(Ordenes[Proveedor]), [Total Compras])`,resultado:[["Proveedor","Puesto"],["Envases Perú",1],["Agro Sur",2],["Riegos Ica",3]],consejo:"Si olvidas ALL, todos salen en el puesto 1."},
+{area:"bi",nivel:"avanzado",nombre:"TOPN",equivalente:"Primeros N",tipo:"DAX",descripcion:"Devuelve las N primeras filas de una tabla según una medida.",sintaxis:"TOPN(n, tabla, medida)",caso:"Compras de los 2 proveedores más grandes.",ejemplo:`Compras Top 2 =
+CALCULATE([Total Compras],
+  TOPN(2, ALL(Ordenes[Proveedor]), [Total Compras]))`,resultado:"3650",consejo:"Si hay empate en el último puesto, devuelve más de N filas."},
+{area:"bi",nivel:"avanzado",nombre:"SUMMARIZECOLUMNS",equivalente:"Resumen por grupos",tipo:"DAX",descripcion:"Crea una tabla agrupada con sus medidas, útil en consultas.",sintaxis:"SUMMARIZECOLUMNS(columna, \"Nombre\", medida)",caso:"Tabla de compras por proveedor.",ejemplo:`EVALUATE
+SUMMARIZECOLUMNS(Ordenes[Proveedor],
+  "Compras", [Total Compras])`,resultado:[["Proveedor","Compras"],["Agro Sur",1650],["Riegos Ica",1450],["Envases Perú",2000]],consejo:"Pruébala en la vista de consultas DAX antes de llevarla al modelo."},
+{area:"bi",nivel:"avanzado",nombre:"DATESINPERIOD",equivalente:"Periodo móvil",tipo:"DAX",descripcion:"Devuelve un tramo móvil de fechas, como los últimos 2 meses.",sintaxis:"DATESINPERIOD(fechas, desde, número, MONTH)",caso:"Compras de los últimos 2 meses en cada mes.",ejemplo:`Compras 2 Meses =
+CALCULATE([Total Compras],
+  DATESINPERIOD(Calendario[Fecha],
+    MAX(Calendario[Fecha]), -2, MONTH))`,resultado:[["Mes","Compras 2 Meses"],["Marzo",2500],["Abril",5100]],consejo:"El número negativo va hacia atrás en el tiempo."},
+{area:"bi",nivel:"avanzado",nombre:"TREATAS",equivalente:"Relación virtual",tipo:"DAX",descripcion:"Aplica una lista de valores como filtro de una columna, aunque no haya relación.",sintaxis:"TREATAS({valores}, Tabla[Columna])",caso:"Total de una lista de 2 proveedores.",ejemplo:`Compras Lista =
+CALCULATE([Total Compras],
+  TREATAS({"Agro Sur", "Envases Perú"}, Ordenes[Proveedor]))`,resultado:"3650",consejo:"Si puedes crear una relación real, será más rápida."},
+{area:"bi",nivel:"avanzado",nombre:"Transición de contexto",equivalente:"Context transition",tipo:"Concepto",descripcion:"Una medida dentro de un recorrido convierte la fila actual en filtro.",sintaxis:"FunciónX(tabla, [Medida])",caso:"Compra media por proveedor: (1650 + 1450 + 2000) / 3.",ejemplo:`Media por Proveedor =
+AVERAGEX(VALUES(Ordenes[Proveedor]), [Total Compras])`,resultado:"1700",consejo:"Ocurre con medidas y con CALCULATE. SUM suelto no filtra por la fila."},
+{area:"bi",nivel:"avanzado",nombre:"Seguridad por filas (RLS)",equivalente:"Row-level security",tipo:"Concepto",descripcion:"Limita qué filas ve cada usuario según su rol.",sintaxis:"Modelado > Administrar roles > filtro DAX",caso:"El rol Compras Lima solo ve proveedores de Lima.",ejemplo:`// Filtro del rol en la tabla Proveedores
+[Ciudad] = "Lima"`,resultado:"Total Compras visible: 2000",consejo:"Prueba con Ver como. No limita a quien tiene permiso de edición en el área de trabajo."},
+{area:"bi",nivel:"avanzado",nombre:"Actualización incremental",equivalente:"Incremental refresh",tipo:"Power Query",descripcion:"Recarga solo los datos recientes en lugar de toda la tabla.",sintaxis:"Filtro con RangeStart y RangeEnd",caso:"Preparar Ordenes para cargar solo los días nuevos.",ejemplo:`= Table.SelectRows(Ordenes, each
+  [Fecha] >= RangeStart and [Fecha] < RangeEnd)`,resultado:"Solo carga las filas dentro del rango",consejo:"Los parámetros son de tipo fecha y hora, con esos nombres exactos. Usa >= en uno y < en el otro."},
+{area:"bi",nivel:"avanzado",nombre:"Funciones personalizadas en M",equivalente:"Custom function",tipo:"Power Query",descripcion:"Crea un paso reutilizable que recibe parámetros y devuelve un resultado.",sintaxis:"(parámetro as tipo) => cálculo",caso:"Función ConIGV aplicada a 1200.",ejemplo:`// Consulta llamada ConIGV
+(monto as number) as number => monto * 1.18
+// Uso
+= ConIGV(1200)`,resultado:"1416",consejo:"M distingue mayúsculas: conIGV y ConIGV son distintas."},
+/* ============ SQL · BÁSICO ============ */
+{area:"sql",nivel:"basico",nombre:"SELECT",equivalente:"Seleccionar",tipo:"Consulta",descripcion:"Elige qué columnas quieres ver.",sintaxis:"SELECT columna1, columna2 FROM tabla;",caso:"Ver código, proveedor y total de cada orden.",ejemplo:`SELECT oc, proveedor, total
+FROM ordenes;`,resultado:[["oc","proveedor","total"],["OC-101","Agro Sur",1200],["OC-102","Riegos Ica",850],["OC-103","Agro Sur",450],["OC-104","Envases Perú",2000],["OC-105","Riegos Ica",600]],consejo:"Evita SELECT * en informes: trae columnas de más y es más lento."},
+{area:"sql",nivel:"basico",nombre:"FROM",equivalente:"Desde",tipo:"Consulta",descripcion:"Indica de qué tabla salen los datos.",sintaxis:"SELECT columnas FROM tabla;",caso:"Listar los proveedores y su ciudad.",ejemplo:`SELECT nombre, ciudad
+FROM proveedores;`,resultado:[["nombre","ciudad"],["Agro Sur","Ica"],["Riegos Ica","Ica"],["Envases Perú","Lima"],["Fertimax","Lima"]],consejo:"Es lo primero que se evalúa, aunque se escriba después de SELECT."},
+{area:"sql",nivel:"basico",nombre:"WHERE",equivalente:"Donde",tipo:"Consulta",descripcion:"Filtra las filas que cumplen una condición.",sintaxis:"SELECT columnas FROM tabla WHERE condición;",caso:"Órdenes de más de 1000.",ejemplo:`SELECT oc, total
+FROM ordenes
+WHERE total > 1000;`,resultado:[["oc","total"],["OC-101",1200],["OC-104",2000]],consejo:"Los textos y fechas van entre comillas simples: 'Agro Sur'."},
+{area:"sql",nivel:"basico",nombre:"ORDER BY",equivalente:"Ordenar por",tipo:"Consulta",descripcion:"Ordena el resultado por una o más columnas.",sintaxis:"ORDER BY columna [ASC | DESC];",caso:"Órdenes de mayor a menor monto.",ejemplo:`SELECT oc, total
+FROM ordenes
+ORDER BY total DESC;`,resultado:[["oc","total"],["OC-104",2000],["OC-101",1200],["OC-102",850],["OC-105",600],["OC-103",450]],consejo:"Sin DESC va de menor a mayor. Sin esta cláusula, el orden no está garantizado."},
+{area:"sql",nivel:"basico",nombre:"DISTINCT",equivalente:"Sin repetir",tipo:"Consulta",descripcion:"Elimina las filas repetidas del resultado.",sintaxis:"SELECT DISTINCT columna FROM tabla;",caso:"Proveedores a los que ya se les compró.",ejemplo:`SELECT DISTINCT proveedor
+FROM ordenes;`,resultado:[["proveedor"],["Agro Sur"],["Envases Perú"],["Riegos Ica"]],consejo:"Actúa sobre todas las columnas juntas, no solo sobre la primera."},
+{area:"sql",nivel:"basico",nombre:"TOP",equivalente:"Primeros N",tipo:"Consulta",descripcion:"Devuelve solo las primeras N filas.",sintaxis:"SELECT TOP (n) columnas FROM tabla ORDER BY columna;",caso:"Las 2 órdenes más grandes.",ejemplo:`SELECT TOP (2) oc, total
+FROM ordenes
+ORDER BY total DESC;`,resultado:[["oc","total"],["OC-104",2000],["OC-101",1200]],consejo:"Acompáñalo siempre de ORDER BY. Sin él, las filas son arbitrarias.",difiere:"En MySQL y PostgreSQL se usa LIMIT 2 al final."},
+{area:"sql",nivel:"basico",nombre:"AND / OR",equivalente:"Y / O",tipo:"Operador",descripcion:"Une condiciones: con uno se cumplen todas, con el otro basta una.",sintaxis:"WHERE cond1 AND (cond2 OR cond3)",caso:"Pendientes que superan 700 o que son de urea.",ejemplo:`SELECT oc, total
+FROM ordenes
+WHERE estado = 'Pendiente'
+  AND (total > 700 OR producto = 'Urea');`,resultado:[["oc","total"],["OC-102",850]],consejo:"Usa paréntesis: AND se evalúa antes que OR."},
+{area:"sql",nivel:"basico",nombre:"IN",equivalente:"En la lista",tipo:"Operador",descripcion:"Filtra comparando con una lista de valores.",sintaxis:"WHERE columna IN (valor1, valor2)",caso:"Órdenes de urea o potasio.",ejemplo:`SELECT oc, producto
+FROM ordenes
+WHERE producto IN ('Urea', 'Potasio');`,resultado:[["oc","producto"],["OC-101","Urea"],["OC-103","Potasio"]],consejo:"NOT IN no devuelve nada si la lista contiene un NULL."},
+{area:"sql",nivel:"basico",nombre:"BETWEEN",equivalente:"Entre",tipo:"Operador",descripcion:"Filtra un rango e incluye los dos extremos.",sintaxis:"WHERE columna BETWEEN inicio AND fin",caso:"Órdenes emitidas en marzo de 2026.",ejemplo:`SELECT oc, fecha
+FROM ordenes
+WHERE fecha BETWEEN '2026-03-01' AND '2026-03-31';`,resultado:[["oc","fecha"],["OC-101","2026-03-02"],["OC-102","2026-03-05"],["OC-103","2026-03-10"]],consejo:"Si la columna tiene hora, perderás casi todo el último día. Usa >= y <."},
+{area:"sql",nivel:"basico",nombre:"LIKE",equivalente:"Parecido a",tipo:"Operador",descripcion:"Busca textos por patrón: % es cualquier texto y _ un solo carácter.",sintaxis:"WHERE columna LIKE '%texto%'",caso:"Proveedores con \"Ica\" en el nombre.",ejemplo:`SELECT nombre
+FROM proveedores
+WHERE nombre LIKE '%Ica%';`,resultado:[["nombre"],["Riegos Ica"]],consejo:"Empezar con % impide aprovechar el índice y vuelve lenta la búsqueda.",difiere:"PostgreSQL distingue mayúsculas: usa ILIKE para ignorarlas."},
+{area:"sql",nivel:"basico",nombre:"IS NULL",equivalente:"Está vacío",tipo:"Operador",descripcion:"Encuentra las filas sin dato en una columna.",sintaxis:"WHERE columna IS NULL",caso:"Órdenes sin fecha de entrega.",ejemplo:`SELECT oc, proveedor
+FROM ordenes
+WHERE entrega IS NULL;`,resultado:[["oc","proveedor"],["OC-102","Riegos Ica"],["OC-105","Riegos Ica"]],consejo:"No escribas = NULL: nunca devuelve filas."},
+{area:"sql",nivel:"basico",nombre:"COUNT",equivalente:"Contar",tipo:"Función",descripcion:"Cuenta filas o valores que no son nulos.",sintaxis:"COUNT(*) o COUNT(columna)",caso:"Órdenes totales y órdenes ya entregadas.",ejemplo:`SELECT COUNT(*) AS ordenes,
+  COUNT(entrega) AS entregadas
+FROM ordenes;`,resultado:[["ordenes","entregadas"],[5,3]],consejo:"Con * cuenta todas las filas. Con una columna salta los NULL."},
+{area:"sql",nivel:"basico",nombre:"SUM",equivalente:"Sumar",tipo:"Función",descripcion:"Suma los valores de una columna numérica.",sintaxis:"SUM(columna)",caso:"Total comprado.",ejemplo:`SELECT SUM(total) AS monto
+FROM ordenes;`,resultado:[["monto"],[5100]],consejo:"Si ninguna fila cumple el filtro devuelve NULL, no 0."},
+{area:"sql",nivel:"basico",nombre:"AVG",equivalente:"Promediar",tipo:"Función",descripcion:"Calcula la media de una columna numérica.",sintaxis:"AVG(columna)",caso:"Monto medio por orden.",ejemplo:`SELECT AVG(total) AS media
+FROM ordenes;`,resultado:[["media"],[1020]],consejo:"En SQL Server, con columnas enteras corta los decimales. Usa AVG(total * 1.0)."},
+{area:"sql",nivel:"basico",nombre:"AS (alias)",equivalente:"Como",tipo:"Consulta",descripcion:"Pone un nombre temporal a una columna o tabla.",sintaxis:"expresión AS nombre",caso:"Mostrar el IGV de la OC-101 con un nombre claro.",ejemplo:`SELECT oc, total * 0.18 AS igv
+FROM ordenes
+WHERE oc = 'OC-101';`,resultado:[["oc","igv"],["OC-101","216.00"]],consejo:"No puedes usar el nombre nuevo en WHERE, pero sí en ORDER BY."},
+/* ============ SQL · INTERMEDIO ============ */
+{area:"sql",nivel:"intermedio",nombre:"INNER JOIN",equivalente:"Unión interna",tipo:"Consulta",descripcion:"Une dos tablas y deja solo las filas que coinciden en ambas.",sintaxis:"FROM a INNER JOIN b ON a.clave = b.clave",caso:"Órdenes de proveedores de Lima.",ejemplo:`SELECT o.oc, p.nombre, p.ciudad
+FROM ordenes o
+INNER JOIN proveedores p ON p.nombre = o.proveedor
+WHERE p.ciudad = 'Lima';`,resultado:[["oc","nombre","ciudad"],["OC-104","Envases Perú","Lima"]],consejo:"Si la clave se repite en la otra tabla, tus filas se multiplican."},
+{area:"sql",nivel:"intermedio",nombre:"LEFT JOIN",equivalente:"Unión izquierda",tipo:"Consulta",descripcion:"Trae todas las filas de la primera tabla, aunque no tengan pareja en la segunda.",sintaxis:"FROM a LEFT JOIN b ON a.clave = b.clave",caso:"Proveedores sin ninguna orden.",ejemplo:`SELECT p.nombre, o.oc
+FROM proveedores p
+LEFT JOIN ordenes o ON o.proveedor = p.nombre
+WHERE o.oc IS NULL;`,resultado:[["nombre","oc"],["Fertimax",null]],consejo:"Filtrar la segunda tabla en WHERE lo vuelve un INNER JOIN. Pon ese filtro en ON."},
+{area:"sql",nivel:"intermedio",nombre:"FULL JOIN",equivalente:"Unión completa",tipo:"Consulta",descripcion:"Trae todas las filas de ambas tablas, coincidan o no.",sintaxis:"FROM a FULL JOIN b ON a.clave = b.clave",caso:"Productos que están en órdenes o en stock, pero no en ambos.",ejemplo:`SELECT o.producto AS en_ordenes,
+  s.producto AS en_stock
+FROM ordenes o
+FULL JOIN stock s ON s.producto = o.producto
+WHERE o.producto IS NULL OR s.producto IS NULL;`,resultado:[["en_ordenes","en_stock"],["Válvula",null],[null,"Guantes"]],consejo:"Muy útil para conciliar dos listas.",difiere:"MySQL no lo tiene: une un LEFT JOIN y un RIGHT JOIN con UNION."},
+{area:"sql",nivel:"intermedio",nombre:"GROUP BY",equivalente:"Agrupar por",tipo:"Consulta",descripcion:"Agrupa filas para calcular un resultado por grupo.",sintaxis:"SELECT col, SUM(valor) FROM tabla GROUP BY col;",caso:"Total comprado por proveedor.",ejemplo:`SELECT proveedor, SUM(total) AS monto
+FROM ordenes
+GROUP BY proveedor;`,resultado:[["proveedor","monto"],["Agro Sur",1650],["Envases Perú",2000],["Riegos Ica",1450]],consejo:"Toda columna del SELECT sin función debe estar en el grupo."},
+{area:"sql",nivel:"intermedio",nombre:"HAVING",equivalente:"Filtrar grupos",tipo:"Consulta",descripcion:"Filtra los grupos después de calcularlos.",sintaxis:"GROUP BY col HAVING SUM(valor) > n",caso:"Proveedores con más de 1500 en compras.",ejemplo:`SELECT proveedor, SUM(total) AS monto
+FROM ordenes
+GROUP BY proveedor
+HAVING SUM(total) > 1500;`,resultado:[["proveedor","monto"],["Agro Sur",1650],["Envases Perú",2000]],consejo:"WHERE filtra filas antes de agrupar. Este filtra después."},
+{area:"sql",nivel:"intermedio",nombre:"CASE",equivalente:"Según el caso",tipo:"Expresión",descripcion:"Devuelve un valor distinto según la condición, como un SI de Excel.",sintaxis:"CASE WHEN condición THEN a ELSE b END",caso:"Clasificar cada orden por monto.",ejemplo:`SELECT oc,
+  CASE WHEN total >= 1000 THEN 'Alta'
+       ELSE 'Normal' END AS prioridad
+FROM ordenes;`,resultado:[["oc","prioridad"],["OC-101","Alta"],["OC-102","Normal"],["OC-103","Normal"],["OC-104","Alta"],["OC-105","Normal"]],consejo:"Sin ELSE, los casos restantes quedan en NULL."},
+{area:"sql",nivel:"intermedio",nombre:"UNION y UNION ALL",equivalente:"Unir filas",tipo:"Consulta",descripcion:"Pone el resultado de una consulta debajo de otra. Uno quita repetidos y el otro los deja.",sintaxis:"SELECT ... UNION [ALL] SELECT ...",caso:"Lista única de productos comprados y en stock.",ejemplo:`SELECT producto FROM ordenes
+UNION
+SELECT producto FROM stock;`,resultado:[["producto"],["Caja"],["Guantes"],["Manguera"],["Potasio"],["Urea"],["Válvula"]],consejo:"Con UNION ALL saldrían 10 filas. Es más rápido si no te importan los repetidos."},
+{area:"sql",nivel:"intermedio",nombre:"Subconsultas",equivalente:"Subquery",tipo:"Consulta",descripcion:"Una consulta dentro de otra, para usar su resultado como dato.",sintaxis:"WHERE columna > (SELECT ...)",caso:"Órdenes por encima de la media (1020).",ejemplo:`SELECT oc, total
+FROM ordenes
+WHERE total > (SELECT AVG(total) FROM ordenes);`,resultado:[["oc","total"],["OC-101",1200],["OC-104",2000]],consejo:"Con > o = debe devolver un solo valor. Si devuelve varios, usa IN."},
+{area:"sql",nivel:"intermedio",nombre:"EXISTS",equivalente:"Existe",tipo:"Operador",descripcion:"Comprueba si hay al menos una fila relacionada, sin traerla.",sintaxis:"WHERE EXISTS (SELECT 1 FROM ... WHERE ...)",caso:"Proveedores con órdenes pendientes.",ejemplo:`SELECT p.nombre
+FROM proveedores p
+WHERE EXISTS (
+  SELECT 1 FROM ordenes o
+  WHERE o.proveedor = p.nombre
+    AND o.estado = 'Pendiente');`,resultado:[["nombre"],["Riegos Ica"]],consejo:"No duplica filas como puede pasar con un JOIN."},
+{area:"sql",nivel:"intermedio",nombre:"COALESCE",equivalente:"Primer valor no nulo",tipo:"Función",descripcion:"Devuelve el primer valor que no sea NULL.",sintaxis:"COALESCE(valor1, valor2, ...)",caso:"Mostrar \"Sin entregar\" cuando falta la fecha.",ejemplo:`SELECT oc, COALESCE(CONVERT(varchar(10), entrega, 23),
+  'Sin entregar') AS entrega
+FROM ordenes;`,resultado:[["oc","entrega"],["OC-101","2026-03-09"],["OC-102","Sin entregar"],["OC-103","2026-03-20"],["OC-104","2026-04-10"],["OC-105","Sin entregar"]],consejo:"Los valores deben ser del mismo tipo: por eso la fecha se pasa a texto.",difiere:"La función es igual en los tres. Cambia CONVERT: en MySQL usa DATE_FORMAT y en PostgreSQL TO_CHAR."},
+{area:"sql",nivel:"intermedio",nombre:"CAST / CONVERT",equivalente:"Convertir tipo",tipo:"Función",descripcion:"Cambia el tipo de un dato, por ejemplo de texto a número o de fecha a texto.",sintaxis:"CAST(valor AS tipo) · CONVERT(tipo, valor, estilo)",caso:"Sumar a un número guardado como texto y dar formato día/mes/año.",ejemplo:`SELECT CAST('1200' AS int) + 100 AS monto,
+  CONVERT(varchar(10), fecha, 103) AS fecha
+FROM ordenes
+WHERE oc = 'OC-101';`,resultado:[["monto","fecha"],[1300,"02/03/2026"]],consejo:"TRY_CAST devuelve NULL en vez de detener la consulta con un error.",difiere:"CAST funciona en los tres, aunque en MySQL el tipo es SIGNED. CONVERT con estilo es solo de SQL Server."},
+{area:"sql",nivel:"intermedio",nombre:"DATEDIFF",equivalente:"Diferencia de fechas",tipo:"Función",descripcion:"Cuenta los días, meses o años entre dos fechas.",sintaxis:"DATEDIFF(unidad, inicio, fin)",caso:"Días que tardó cada orden recibida.",ejemplo:`SELECT oc, DATEDIFF(day, fecha, entrega) AS dias
+FROM ordenes
+WHERE estado = 'Recibida';`,resultado:[["oc","dias"],["OC-101",7],["OC-103",10],["OC-104",4]],consejo:"Con month cuenta cambios de mes: del 31/01 al 01/02 da 1.",difiere:"En MySQL es DATEDIFF(fin, inicio). En PostgreSQL se restan: entrega - fecha."},
+{area:"sql",nivel:"intermedio",nombre:"DATEADD",equivalente:"Sumar a una fecha",tipo:"Función",descripcion:"Suma o resta días, meses o años a una fecha.",sintaxis:"DATEADD(unidad, cantidad, fecha)",caso:"Vencimiento a 30 días de la OC-101.",ejemplo:`SELECT oc, DATEADD(day, 30, fecha) AS vence
+FROM ordenes
+WHERE oc = 'OC-101';`,resultado:[["oc","vence"],["OC-101","2026-04-01"]],consejo:"Usa un número negativo para ir hacia atrás.",difiere:"MySQL: DATE_ADD(fecha, INTERVAL 30 DAY). PostgreSQL: fecha + INTERVAL '30 days'."},
+{area:"sql",nivel:"intermedio",nombre:"INSERT",equivalente:"Insertar",tipo:"Modificación",descripcion:"Agrega filas nuevas a una tabla.",sintaxis:"INSERT INTO tabla (columnas) VALUES (valores);",caso:"Registrar un proveedor nuevo.",ejemplo:`INSERT INTO proveedores (nombre, ciudad, dias_credito)
+VALUES ('Semillas Sur', 'Ica', 20);`,resultado:"1 fila agregada",consejo:"Escribe siempre la lista de columnas: así no falla si la tabla cambia."},
+{area:"sql",nivel:"intermedio",nombre:"UPDATE",equivalente:"Actualizar",tipo:"Modificación",descripcion:"Modifica datos que ya existen.",sintaxis:"UPDATE tabla SET columna = valor WHERE condición;",caso:"Marcar la OC-102 como recibida.",ejemplo:`UPDATE ordenes
+SET estado = 'Recibida', entrega = '2026-03-16'
+WHERE oc = 'OC-102';`,resultado:"1 fila modificada",consejo:"Prueba antes la condición con un SELECT.",alerta:"Sin WHERE se modifican TODAS las filas de la tabla."},
+{area:"sql",nivel:"intermedio",nombre:"DELETE",equivalente:"Eliminar",tipo:"Modificación",descripcion:"Borra filas de una tabla.",sintaxis:"DELETE FROM tabla WHERE condición;",caso:"Quitar la OC-105, que fue anulada.",ejemplo:`DELETE FROM ordenes
+WHERE oc = 'OC-105';`,resultado:"1 fila eliminada",consejo:"Hazlo dentro de una transacción para poder deshacerlo con ROLLBACK.",alerta:"Sin WHERE se borran TODAS las filas de la tabla."},
+/* ============ SQL · AVANZADO ============ */
+{area:"sql",nivel:"avanzado",nombre:"CTE (WITH)",equivalente:"Common Table Expression",tipo:"Consulta",descripcion:"Da nombre a una consulta temporal para usarla enseguida y leer mejor el código.",sintaxis:"WITH nombre AS (consulta) SELECT ... FROM nombre;",caso:"Proveedores con más de 1500, en dos pasos.",ejemplo:`WITH gasto AS (
+  SELECT proveedor, SUM(total) AS monto
+  FROM ordenes
+  GROUP BY proveedor)
+SELECT proveedor, monto
+FROM gasto
+WHERE monto > 1500;`,resultado:[["proveedor","monto"],["Agro Sur",1650],["Envases Perú",2000]],consejo:"Existe solo durante esa consulta. La sentencia anterior debe terminar en punto y coma."},
+{area:"sql",nivel:"avanzado",nombre:"CTE recursiva",equivalente:"Recursive CTE",tipo:"Consulta",descripcion:"Consulta que se llama a sí misma para generar series o recorrer jerarquías.",sintaxis:"WITH n AS (inicio UNION ALL paso) SELECT ...",caso:"Generar los meses 1 a 4.",ejemplo:`WITH meses AS (
+  SELECT 1 AS mes
+  UNION ALL
+  SELECT mes + 1 FROM meses WHERE mes < 4)
+SELECT mes FROM meses;`,resultado:[["mes"],[1],[2],[3],[4]],consejo:"Pon siempre una condición de salida. SQL Server se detiene a las 100 vueltas.",difiere:"MySQL y PostgreSQL exigen WITH RECURSIVE."},
+{area:"sql",nivel:"avanzado",nombre:"ROW_NUMBER",equivalente:"Número de fila",tipo:"Función de ventana",descripcion:"Numera las filas dentro de cada grupo, sin repetir número.",sintaxis:"ROW_NUMBER() OVER (PARTITION BY col ORDER BY col)",caso:"Numerar las órdenes de cada proveedor, la más reciente primero.",ejemplo:`SELECT proveedor, oc,
+  ROW_NUMBER() OVER (
+    PARTITION BY proveedor
+    ORDER BY fecha DESC) AS num
+FROM ordenes;`,resultado:[["proveedor","oc","num"],["Agro Sur","OC-103",1],["Agro Sur","OC-101",2],["Envases Perú","OC-104",1],["Riegos Ica","OC-105",1],["Riegos Ica","OC-102",2]],consejo:"Para quedarte con la última de cada uno, filtra num = 1 desde una CTE."},
+{area:"sql",nivel:"avanzado",nombre:"RANK",equivalente:"Puesto",tipo:"Función de ventana",descripcion:"Asigna un puesto y repite el mismo cuando hay empate.",sintaxis:"RANK() OVER (ORDER BY columna DESC)",caso:"Puesto de cada orden por monto.",ejemplo:`SELECT oc, total,
+  RANK() OVER (ORDER BY total DESC) AS puesto
+FROM ordenes;`,resultado:[["oc","total","puesto"],["OC-104",2000,1],["OC-101",1200,2],["OC-102",850,3],["OC-105",600,4],["OC-103",450,5]],consejo:"Tras un empate salta números (1, 1, 3). DENSE_RANK no salta."},
+{area:"sql",nivel:"avanzado",nombre:"LAG / LEAD",equivalente:"Fila anterior / siguiente",tipo:"Función de ventana",descripcion:"Trae el valor de la fila anterior o de la siguiente.",sintaxis:"LAG(columna) OVER (ORDER BY columna)",caso:"Comparar cada orden con la anterior.",ejemplo:`SELECT oc, total,
+  LAG(total) OVER (ORDER BY fecha) AS anterior
+FROM ordenes;`,resultado:[["oc","total","anterior"],["OC-101",1200,null],["OC-102",850,1200],["OC-103",450,850],["OC-104",2000,450],["OC-105",600,2000]],consejo:"La primera fila no tiene anterior y sale NULL. Evítalo con LAG(total, 1, 0)."},
+{area:"sql",nivel:"avanzado",nombre:"SUM() OVER",equivalente:"Suma acumulada",tipo:"Función de ventana",descripcion:"Calcula acumulados o totales por grupo sin perder el detalle de cada fila.",sintaxis:"SUM(columna) OVER (ORDER BY columna)",caso:"Compras acumuladas por fecha.",ejemplo:`SELECT oc, total,
+  SUM(total) OVER (ORDER BY fecha) AS acumulado
+FROM ordenes;`,resultado:[["oc","total","acumulado"],["OC-101",1200,1200],["OC-102",850,2050],["OC-103",450,2500],["OC-104",2000,4500],["OC-105",600,5100]],consejo:"Si hay fechas repetidas se suman juntas. Agrega ROWS UNBOUNDED PRECEDING."},
+{area:"sql",nivel:"avanzado",nombre:"PIVOT",equivalente:"Dinamizar",tipo:"Consulta",descripcion:"Convierte los valores de una columna en columnas nuevas.",sintaxis:"PIVOT (SUM(valor) FOR col IN ([a], [b])) AS p",caso:"Monto por proveedor, con una columna por estado.",ejemplo:`SELECT proveedor, [Recibida], [Pendiente]
+FROM (SELECT proveedor, estado, total
+      FROM ordenes) AS o
+PIVOT (SUM(total) FOR estado
+  IN ([Recibida], [Pendiente])) AS p;`,resultado:[["proveedor","Recibida","Pendiente"],["Agro Sur",1650,null],["Envases Perú",2000,null],["Riegos Ica",null,1450]],consejo:"Usa una subconsulta solo con las columnas necesarias o saldrán filas de más.",difiere:"MySQL y PostgreSQL no lo tienen: usa SUM(CASE WHEN ... END)."},
+{area:"sql",nivel:"avanzado",nombre:"MERGE",equivalente:"Fusionar",tipo:"Modificación",descripcion:"Actualiza la fila si existe y la inserta si no, en una sola sentencia.",sintaxis:"MERGE destino USING origen ON ... WHEN MATCHED ...",caso:"Ingresan 100 de urea al almacén (había 40).",ejemplo:`MERGE stock AS s
+USING (SELECT 'Urea' AS producto, 100 AS cant) AS n
+  ON s.producto = n.producto
+WHEN MATCHED THEN
+  UPDATE SET stock = s.stock + n.cant
+WHEN NOT MATCHED THEN
+  INSERT (producto, stock, minimo)
+  VALUES (n.producto, n.cant, 0);`,resultado:[["producto","stock"],["Urea",140]],consejo:"En SQL Server debe terminar en punto y coma.",difiere:"MySQL: INSERT ... ON DUPLICATE KEY UPDATE. PostgreSQL: MERGE desde la versión 15 o INSERT ... ON CONFLICT."},
+{area:"sql",nivel:"avanzado",nombre:"Vistas",equivalente:"CREATE VIEW",tipo:"Objeto",descripcion:"Guarda una consulta con nombre para usarla como si fuera una tabla.",sintaxis:"CREATE VIEW nombre AS SELECT ...;",caso:"Dejar lista la consulta de órdenes pendientes.",ejemplo:`CREATE VIEW v_pendientes AS
+SELECT oc, proveedor, total
+FROM ordenes
+WHERE estado = 'Pendiente';
+GO
+SELECT oc, total FROM v_pendientes;`,resultado:[["oc","total"],["OC-102",850],["OC-105",600]],consejo:"No guarda datos: siempre muestra lo actual de las tablas.",difiere:"GO es solo de las herramientas de SQL Server. En MySQL y PostgreSQL quítalo."},
+{area:"sql",nivel:"avanzado",nombre:"Procedimientos almacenados",equivalente:"Stored procedure",tipo:"Objeto",descripcion:"Guarda un bloque de código con parámetros para ejecutarlo cuando quieras.",sintaxis:"CREATE PROCEDURE nombre @param tipo AS ...",caso:"Consultar las órdenes de cualquier proveedor.",ejemplo:`CREATE PROCEDURE ordenes_de @prov varchar(50) AS
+SELECT oc, total
+FROM ordenes
+WHERE proveedor = @prov;
+GO
+EXEC ordenes_de 'Agro Sur';`,resultado:[["oc","total"],["OC-101",1200],["OC-103",450]],consejo:"Usa parámetros en vez de armar el texto de la consulta: evita inyección SQL.",difiere:"En MySQL y PostgreSQL se ejecuta con CALL y cambia la forma de crearlo."},
+{area:"sql",nivel:"avanzado",nombre:"Índices",equivalente:"Index",tipo:"Objeto",descripcion:"Estructura que acelera las búsquedas, como el índice de un libro.",sintaxis:"CREATE INDEX nombre ON tabla (columna);",caso:"Acelerar las búsquedas por proveedor.",ejemplo:`CREATE INDEX ix_ordenes_proveedor
+ON ordenes (proveedor)
+INCLUDE (total);`,resultado:"Índice creado",consejo:"Cada uno hace más lentos los INSERT y UPDATE. Crea solo los que uses.",difiere:"MySQL no tiene INCLUDE. PostgreSQL sí, desde la versión 11."},
+{area:"sql",nivel:"avanzado",nombre:"Transacciones",equivalente:"Transaction",tipo:"Control",descripcion:"Agrupa varios cambios: se guardan todos o no se guarda ninguno.",sintaxis:"BEGIN TRANSACTION; ... COMMIT; o ROLLBACK;",caso:"Recibir la OC-102 y sumar sus 50 mangueras al stock (había 80).",ejemplo:`BEGIN TRANSACTION;
+UPDATE ordenes SET estado = 'Recibida'
+WHERE oc = 'OC-102';
+UPDATE stock SET stock = stock + 50
+WHERE producto = 'Manguera';
+COMMIT;`,resultado:[["producto","stock"],["Manguera",130]],consejo:"No la dejes abierta: bloquea a los demás. Usa ROLLBACK para deshacer.",difiere:"En MySQL se inicia con START TRANSACTION."},
+{area:"sql",nivel:"avanzado",nombre:"CROSS APPLY",equivalente:"Aplicar por fila",tipo:"Consulta",descripcion:"Ejecuta una subconsulta por cada fila de la tabla de la izquierda.",sintaxis:"FROM a CROSS APPLY (SELECT ... WHERE x = a.x) AS b",caso:"La última orden de cada proveedor.",ejemplo:`SELECT p.nombre, u.oc, u.fecha
+FROM proveedores p
+CROSS APPLY (
+  SELECT TOP (1) oc, fecha
+  FROM ordenes o
+  WHERE o.proveedor = p.nombre
+  ORDER BY fecha DESC) AS u;`,resultado:[["nombre","oc","fecha"],["Agro Sur","OC-103","2026-03-10"],["Riegos Ica","OC-105","2026-04-15"],["Envases Perú","OC-104","2026-04-06"]],consejo:"Fertimax no sale porque no tiene órdenes. Con OUTER APPLY sí aparecería.",difiere:"En PostgreSQL y MySQL 8 se escribe con JOIN LATERAL."},
+{area:"sql",nivel:"avanzado",nombre:"Plan de ejecución",equivalente:"Execution plan",tipo:"Herramienta",descripcion:"Muestra los pasos que sigue el motor para resolver tu consulta y cuáles cuestan más.",sintaxis:"SSMS: Ctrl + M y luego ejecutar",caso:"Ver si la búsqueda por proveedor aprovecha el índice.",ejemplo:`SET STATISTICS IO ON;
+SELECT total
+FROM ordenes
+WHERE proveedor = 'Agro Sur';`,resultado:"Busca \"Index Seek\" (va directo) en vez de \"Scan\" (lee todo)",consejo:"En tablas muy pequeñas un Scan es normal. Preocúpate en las grandes.",difiere:"En MySQL y PostgreSQL escribe EXPLAIN antes de la consulta."}
+];
+
+/* Términos que hacen lo mismo en cada herramienta: [excel, bi, sql] */
+const CONEXIONES = [
+  [["SUMA"],["SUM"],["SUM"]],
+  [["PROMEDIO"],["AVERAGE"],["AVG"]],
+  [["CONTARA"],["COUNTROWS"],["COUNT"]],
+  [["SI"],["IF","SWITCH"],["CASE"]],
+  [["Y","O"],[],["AND / OR"]],
+  [["BUSCARX","BUSCARV","INDICE + COINCIDIR"],["RELATED","Combinar consultas"],["LEFT JOIN"]],
+  [["SI.ERROR"],["DIVIDE"],["COALESCE"]],
+  [["SUMAR.SI.CONJUNTO"],["CALCULATE"],["WHERE"]],
+  [["Tablas dinámicas"],["SUMMARIZECOLUMNS"],["GROUP BY"]],
+  [["SUMAPRODUCTO"],["SUMX"],[]],
+  [["FILTRAR"],["FILTER"],["WHERE"]],
+  [["UNICOS"],["Quitar duplicados","DISTINCTCOUNT"],["DISTINCT"]],
+  [["ORDENAR"],["RANKX"],["ORDER BY","RANK"]],
+  [["SECUENCIA"],["Tabla calendario"],["CTE recursiva"]],
+  [["LET"],["VAR / RETURN"],["CTE (WITH)"]],
+  [["LAMBDA"],["Funciones personalizadas en M"],["Procedimientos almacenados"]],
+  [["APILARV"],["Anexar consultas"],["UNION y UNION ALL"]],
+  [["TEXTO"],["Cambiar tipo de dato"],["CAST / CONVERT"]],
+  [[],["TOPN"],["TOP"]],
+  [[],["TOTALYTD"],["SUM() OVER"]],
+  [[],["SAMEPERIODLASTYEAR"],["LAG / LEAD"]],
+  [[],["Relación"],["INNER JOIN"]],
+  [[],["Anular dinamización"],["PIVOT"]]
+];
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id), D=document;
+const AREAS={
+ excel:{n:'Excel',may:'EXCEL',arch:'compras.xlsx',demo:'=SUMAR.SI.CONJUNTO(\n  Total, Proveedor,\n  "Agro Sur")',mas:'\n\n=SI(Stock<100,\n  "Comprar", "OK")'},
+ bi:{n:'BI',may:'BI',arch:'tablero.pbix',demo:'Pendiente =\nCALCULATE([Total Compras],\n  Ordenes[Estado] = "Pendiente")',mas:'\n\nTotal Compras =\nSUM(Ordenes[Total])'},
+ sql:{n:'SQL',may:'SQL',arch:'ordenes.sql',demo:'SELECT proveedor,\n  SUM(total) AS monto\nFROM ordenes',mas:'\nWHERE total > 500\nGROUP BY proveedor\nORDER BY monto DESC;'}};
+const NIV={basico:'Básico',intermedio:'Intermedio',avanzado:'Avanzado'};
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---- guardado ---- */
+const CLAVE='aprende-excel-bi-sql';
+let G={ok:{},tema:'oscuro',sep:','};
+try{const x=JSON.parse(localStorage.getItem(CLAVE));if(x&&typeof x==='object')G={...G,...x,ok:x.ok||{}}}catch(e){}
+const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(G))}catch(e){}};
+
+/* ---- índices en memoria ---- */
+const porId={},porArea={excel:[],bi:[],sql:[]};
+for(const t of TERMINOS){
+  t.slug=norm(t.nombre).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  t.id=t.area+'-'+t.slug; porId[t.id]=t; porArea[t.area].push(t); t.con=[];
+  t.busca=norm([t.nombre,t.equivalente,t.tipo,t.descripcion,t.caso,t.consejo].join(' '));
+}
+const ordenA=['excel','bi','sql'];
+for(const g of CONEXIONES){
+  const l=g.map((ns,i)=>ns.map(n=>porId[ordenA[i]+'-'+norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')]).filter(Boolean));
+  l.forEach((ts,i)=>ts.forEach(t=>l.forEach((os,j)=>{if(i!==j)os.forEach(o=>{if(!t.con.includes(o))t.con.push(o)})})));
+}
+
+/* ---- código: separador y resaltado ---- */
+const CAD=/("[^"]*"|'[^']*')/;
+const separa=(s,area)=>area==='excel'&&G.sep===';'?s.split(CAD).map((p,i)=>i%2?p:p.replace(/,/g,';')).join(''):s;
+const SQLK='SELECT|DISTINCT|TOP|FROM|WHERE|ORDER|GROUP|BY|DESC|ASC|HAVING|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|AS|INNER|LEFT|RIGHT|FULL|CROSS|JOIN|APPLY|ON|CASE|WHEN|THEN|ELSE|END|UNION|ALL|EXISTS|INSERT|INTO|VALUES|UPDATE|SET|DELETE|WITH|OVER|PARTITION|PIVOT|FOR|MERGE|USING|MATCHED|CREATE|VIEW|PROCEDURE|INDEX|INCLUDE|EXEC|GO|BEGIN|TRANSACTION|COMMIT|ROLLBACK|STATISTICS|IO|SUM|AVG|COUNT|COALESCE|CAST|CONVERT|DATEDIFF|DATEADD|ROW_NUMBER|RANK|LAG|LEAD';
+const REG={excel:/[A-ZÑ][A-ZÑ.]*(?=\()|\b(?:VERDADERO|FALSO)\b/,bi:/\b(?:VAR|RETURN|EVALUATE|each|as|and|type|number|date)\b|\b[A-Z]{2,}(?=\()|\b(?:Table|JoinKind)\.\w+/,sql:new RegExp('\\b(?:'+SQLK+')\\b')};
+const TOK={};for(const a in REG)TOK[a]=new RegExp(`("[^"]*"|'[^']*')|(\\/\\/[^\\n]*)|(\\[[^\\]]*\\])|(${REG[a].source})|(\\b\\d+(?:\\.\\d+)?\\b)|(____)`,'g');
+function pinta(s,area){let o='',p=0;for(const m of s.matchAll(TOK[area])){o+=esc(s.slice(p,m.index));const v=esc(m[0]);o+=m[1]?`<span class="s">${v}</span>`:m[2]?`<span class="c">${v}</span>`:m[4]||m[6]?`<span class="k">${v}</span>`:m[5]?`<span class="n">${v}</span>`:v;p=m.index+m[0].length}return o+esc(s.slice(p))}
+function tabla(f,cab){const num=f[0].map((_,j)=>f.slice(1).some(r=>typeof r[j]==='number'||/^[\d.]+ ?%?$/.test(r[j]||'')));
+  const cel=(v,j,e)=>`<${e}${num[j]?' class="r"':''}>${v===null?'<span class="nul">NULL</span>':esc(v)}</${e}>`;
+  return `<div class="tw" tabindex="0"><table><thead>${cab||''}<tr>${f[0].map((v,j)=>cel(v,j,'th')).join('')}</tr></thead><tbody>${f.slice(1).map(r=>'<tr>'+r.map((v,j)=>cel(v,j,'td')).join('')+'</tr>').join('')}</tbody></table></div>`}
+const resultado=t=>Array.isArray(t.resultado)?tabla(t.resultado):`<p class="res">${esc(t.resultado)}</p>`;
+
+/* ---- tarjetas ---- */
+const ruta=t=>`#/${t.area}/${t.slug}`;
+const tarjeta=t=>`<article class="t" id="${t.id}">
+<header><h3 class="mono">${esc(t.nombre)}<small>${esc(t.equivalente)} · ${esc(t.tipo)}</small></h3><span class="eti">${NIV[t.nivel]}</span></header>
+<p>${esc(t.descripcion)}</p>
+<div><span class="rot">Sintaxis</span><code class="sin" data-c="sintaxis">${esc(separa(t.sintaxis,t.area))}</code></div>
+<div><span class="rot">Ejemplo</span><p>${esc(t.caso)}</p><pre data-c="ejemplo">${pinta(separa(t.ejemplo,t.area),t.area)}</pre></div>
+<div><span class="rot">Resultado</span>${resultado(t)}</div>
+${t.alerta?`<p class="ale">${esc(t.alerta)}</p>`:''}
+<p class="con"><b>Consejo:</b> <span data-c="consejo">${esc(t.consejo)}</span></p>
+${t.difiere?`<p class="dif"><b>En otros motores:</b> ${esc(t.difiere)}</p>`:''}
+${t.con.length?`<div class="lig"><span>Se parece a:</span>${t.con.map(o=>`<a data-area="${o.area}" href="${ruta(o)}">${esc(o.nombre)} (${AREAS[o.area].n})</a>`).join('')}</div>`:''}
+<footer><label><input type="checkbox" data-ok="${t.id}"${G.ok[t.id]?' checked':''}>Ya lo aprendí</label><button class="btn" type="button" data-copia="${t.id}">Copiar</button></footer></article>`;
+
+/* cada sección se arma una vez y se reutiliza: cambiar de pestaña es inmediato */
+const V={};
+function vista(a){
+  if(V[a])return V[a];
+  const l=D.createElement('div'),n=D.createElement('div');l.style.display='contents';
+  l.innerHTML=Object.keys(NIV).map(k=>{const ts=porArea[a].filter(t=>t.nivel===k);return `<section data-n="${k}"><h2>${NIV[k]} <span>${ts.length} términos</span></h2><div class="rej">${ts.map(tarjeta).join('')}</div></section>`}).join('')+'<div id="nada" hidden><p>Ningún término coincide con tu búsqueda.</p><button class="btn" type="button" data-limpia>Ver todos</button></div>';
+  n.innerHTML=Object.keys(NIV).map(k=>{const ts=porArea[a].filter(t=>t.nivel===k);return `<div data-n="${k}"><button class="gr" type="button" data-grupo="${k}" aria-expanded="false" aria-controls="g-${a}-${k}"><b>${NIV[k]}</b><span></span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M5 2.5 11 8l-6 5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="hijos" id="g-${a}-${k}" hidden>${ts.map(t=>`<a href="${ruta(t)}" data-t="${t.id}"${G.ok[t.id]?' class="ok"':''}>${esc(t.nombre)}</a>`).join('')}</div></div>`}).join('');
+  const m={};for(const t of porArea[a])m[t.id]={c:l.querySelector('#'+t.id),e:n.querySelector(`[data-t="${t.id}"]`)};
+  return V[a]={l,n,m,nivel:'todos',q:'',y:0,ab:null};
+}
+
+/* ---- estado de pantalla ---- */
+let area=null,modo='lista',act=null;
+const hechos=a=>porArea[a].filter(t=>G.ok[t.id]).length;
+function avance(){
+  if(!area)return;const h=hechos(area),n=porArea[area].length;
+  $('avTxt').textContent=`${h} de ${n} aprendidos`;$('avBar').style.width=h/n*100+'%';
+  for(const b of V[area].n.querySelectorAll('.gr')){const ts=porArea[area].filter(t=>t.nivel===b.dataset.grupo);b.children[1].textContent=`${ts.filter(t=>G.ok[t.id]).length} de ${ts.length}`}
+}
+function pintaInicio(){
+  $('puertas').innerHTML=ordenA.map(a=>{const x=AREAS[a],n=porArea[a].length,p=Math.round(hechos(a)/n*100);
+   return `<a class="puerta" data-area="${a}" href="#/${a}"><b class="mono">${x.arch}</b><div><pre>${pinta(x.demo,a)}<span class="mas">${pinta(x.mas,a)}</span></pre><div><strong>${x.may}</strong><div class="dos"><span>${n} términos</span><span>${p} % aprendido</span></div><span class="barra"><i style="width:${p}%"></i></span></div></div></a>`}).join('');
+}
+function filtra(){
+  const v=V[area],ps=norm(v.q).split(/\s+/).filter(Boolean),cta={basico:0,intermedio:0,avanzado:0};let vis=0;
+  for(const t of porArea[area]){
+    const enc=ps.every(p=>t.busca.includes(p)),ok=enc&&(v.nivel==='todos'||v.nivel===t.nivel);
+    if(enc)cta[t.nivel]++;if(ok)vis++;
+    v.m[t.id].c.hidden=!ok;v.m[t.id].e.hidden=!ok;
+  }
+  for(const r of [v.l,v.n])for(const s of r.querySelectorAll('[data-n]'))s.hidden=!cta[s.dataset.n]||(v.nivel!=='todos'&&v.nivel!==s.dataset.n);
+  v.l.querySelector('#nada').hidden=vis>0;
+  const tot=cta.basico+cta.intermedio+cta.avanzado;
+  grupos();
+  $('niveles').innerHTML=[['todos','Todos',tot],...Object.keys(NIV).map(k=>[k,NIV[k],cta[k]])].map(([k,n,c])=>`<button type="button" data-nivel="${k}" aria-pressed="${v.nivel===k}">${n} <span>${c}</span></button>`).join('');
+}
+function abre(a){
+  if(area&&area!==a&&modo==='lista')V[area].y=scrollY;
+  const nueva=area!==a;area=a;const v=vista(a);
+  $('inicio').hidden=true;$('seccion').hidden=false;$('seccion').dataset.area=a;D.title=AREAS[a].n+' · Aprende Excel, BI y SQL';
+  if(nueva){
+    $('titulo').textContent=AREAS[a].n;$('q').value=v.q;
+    $('lista').replaceChildren(v.l);$('arbol').replaceChildren(v.n);$('lado').scrollTop=0;
+    $('tabs').innerHTML=ordenA.map(x=>`<a href="#/${x}" data-area="${x}"${x===a?' aria-current="page"':''} aria-label="${AREAS[x].n}">${AREAS[x].arch}</a>`).join('');
+    $('sep').hidden=a!=='excel';filtra();avance();
+  }
+  return nueva;
+}
+function ver(m){modo=m;const q=m==='quiz';$('quiz').hidden=!q;$('lista').hidden=q;$('util').hidden=q;$('q').hidden=q;for(const b of D.querySelectorAll('.practicar'))b.textContent=q?'Ver términos':'Practicar'}
+function grupos(){const v=V[area];for(const b of v.n.querySelectorAll('.gr')){const ab=!!v.q.trim()||v.ab===b.dataset.grupo;b.setAttribute('aria-expanded',ab);b.nextElementSibling.hidden=!ab}}
+function retrae(){$('seccion').classList.toggle('rail',!!G.rail);$('retraer').textContent=G.rail?'Mostrar lista':'Ocultar lista';$('retraer').setAttribute('aria-expanded',!G.rail)}
+$('retraer').onclick=()=>{const t=V[area],y=act&&t.m[act.dataset.t];G.rail=!G.rail;guardar();retrae();if(y&&modo==='lista'&&scrollY>200)y.c.scrollIntoView({block:'start'})};
+const alto=()=>D.documentElement.style.setProperty('--mh',$('mando').offsetHeight+'px');
+new ResizeObserver(alto).observe($('mando'));
+function marca(id){const v=V[area];if(act)act.classList.remove('act');act=v.m[id]&&v.m[id].e;if(act){act.classList.add('act');if(!act.offsetParent)return;const L=$('lado'),a=act.getBoundingClientRect(),b=L.getBoundingClientRect();if(a.top<b.top+60||a.bottom>b.bottom-80)L.scrollTop+=a.top-b.top-b.height/2}}
+let luz;
+function irA(t){
+  const v=V[area],c=v.m[t.id].c;
+  if(c.hidden){v.q='';$('q').value='';v.nivel='todos';filtra()}
+  alto();c.scrollIntoView({block:'start'});marca(t.id);
+  D.querySelectorAll('.luz').forEach(x=>x.classList.remove('luz'));c.classList.add('luz');clearTimeout(luz);luz=setTimeout(()=>c.classList.remove('luz'),1800);
+}
+function navega(){
+  const [a,s]=location.hash.replace(/^#\/?/,'').split('/');cierraLado();
+  if(!porArea[a]){if(area&&modo==='lista')V[area].y=scrollY;area=null;$('seccion').hidden=true;$('inicio').hidden=false;D.title='Aprende Excel, BI y SQL';pintaInicio();scrollTo(0,0);return}
+  const antes=modo,nueva=abre(a);
+  if(s==='practicar'){ver('quiz');empieza(V[a].nivel);scrollTo(0,0);return}
+  ver('lista');const t=porId[a+'-'+s];
+  if(t)irA(t);else if(nueva||antes==='quiz')scrollTo(0,V[a].y);
+}
+addEventListener('hashchange',navega);
+try{history.scrollRestoration='manual'}catch(e){}
+
+/* seguir en el índice el término que estás leyendo */
+let marco=0;addEventListener('scroll',()=>{if(marco||!area||modo!=='lista')return;marco=requestAnimationFrame(()=>{marco=0;if(!area||modo!=='lista'||innerWidth<1100)return;const y=$('mando').offsetHeight+30;for(const t of porArea[area]){const c=V[area].m[t.id].c;if(!c.hidden&&c.getBoundingClientRect().bottom>y){const k=act&&V[area].m[act.dataset.t],r=k&&!k.c.hidden&&k.c.getBoundingClientRect();if(!r||Math.abs(r.top-c.getBoundingClientRect().top)>2)marca(t.id);break}}})},{passive:true});
+
+/* ---- acciones ---- */
+function abreLado(){V[area].ab=null;grupos();$('lado').scrollTop=0;$('lado').classList.add('ab');$('cerrarLado').focus()}
+function cierraLado(){if($('lado').classList.contains('ab')){$('lado').classList.remove('ab');$('abrirLado').focus({preventScroll:true})}}
+$('abrirLado').onclick=abreLado;$('cerrarLado').onclick=$('telon').onclick=cierraLado;
+let avT;function avisa(s){const a=$('aviso');a.textContent=s;a.classList.add('ver');clearTimeout(avT);avT=setTimeout(()=>a.classList.remove('ver'),1600)}
+async function copia(s){
+  try{await navigator.clipboard.writeText(s);return true}catch(e){}
+  const x=D.createElement('textarea');x.value=s;x.style.cssText='position:fixed;opacity:0';D.body.append(x);x.select();let r=false;try{r=D.execCommand('copy')}catch(e){}x.remove();return r;
+}
+function tema(){D.documentElement.dataset.tema=G.tema;for(const b of D.querySelectorAll('.tema'))b.textContent=G.tema==='oscuro'?'Modo claro':'Modo oscuro'}
+const consejoSep=t=>t.consejo.replace(/(=?[A-Z.]+\([^()]*\))/g,m=>separa(m,'excel'));
+function separador(){
+  $('sep').textContent=G.sep===','?'Separador: coma ( , )':'Separador: punto y coma ( ; )';
+  if(V.excel)for(const t of porArea.excel){const c=V.excel.m[t.id].c;c.querySelector('[data-c=sintaxis]').textContent=separa(t.sintaxis,'excel');c.querySelector('[data-c=ejemplo]').innerHTML=pinta(separa(t.ejemplo,'excel'),'excel');c.querySelector('[data-c=consejo]').textContent=consejoSep(t)}
+}
+$('sep').onclick=()=>{G.sep=G.sep===','?';':',';guardar();separador()};
+$('q').oninput=e=>{V[area].q=e.target.value;filtra();const y=$('cuerpo').offsetTop+$('tabs').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+D.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.ok;if(!id)return;if(e.target.checked)G.ok[id]=1;else delete G.ok[id];guardar();V[porId[id].area].m[id].e.classList.toggle('ok',e.target.checked);avance()});
+D.addEventListener('click',async e=>{
+  const b=e.target.closest('button,a');if(!b)return;
+  if(b.classList.contains('tema')){G.tema=G.tema==='oscuro'?'claro':'oscuro';guardar();tema()}
+  else if(b.classList.contains('practicar')){location.hash=modo==='quiz'?`#/${area}`:`#/${area}/practicar`;cierraLado()}
+  else if(b.dataset.copia){const t=porId[b.dataset.copia];avisa(await copia(separa(t.ejemplo,t.area))?'Ejemplo copiado':'No se pudo copiar: selecciona el texto')}
+  else if(b.dataset.grupo){const v=V[area];if(v.q.trim())return;v.ab=v.ab===b.dataset.grupo?null:b.dataset.grupo;grupos();b.scrollIntoView({block:'nearest'})}
+  else if(b.dataset.nivel){V[area].nivel=b.dataset.nivel;filtra();$('niveles').querySelector(`[data-nivel="${b.dataset.nivel}"]`).focus({preventScroll:true});if(modo==='quiz')empieza(b.dataset.nivel);else{const y=$('tabs').offsetHeight;if(scrollY>y)scrollTo(0,y)}}
+  else if('limpia' in b.dataset){V[area].q='';V[area].nivel='todos';$('q').value='';filtra()}
+  else if(b.tagName==='A'&&b.hash===location.hash&&area){e.preventDefault();navega()}
+});
+const fEx=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)?v.split('-').reverse().join('/'):v;
+$('verDatos').onclick=()=>{
+  const T=[['ordenes','Órdenes',['OC','Fecha','Proveedor','Producto','Cantidad','Precio','Total','Estado','Entrega'],'A'],['stock','Stock',['Producto','Stock','Mínimo'],'K'],['proveedores','Proveedores',['Proveedor','Ciudad','Días de crédito'],'O']];
+  const nom={bi:['Ordenes','(solo se usa en Excel y SQL)','Proveedores'],sql:['ordenes','stock','proveedores']};
+  const d=$('dDatos'),x=T.filter(([k])=>!(area==='bi'&&k==='stock')).map(([k,t,c,l])=>{
+    let f=DATOS[k];
+    if(area==='excel'){const l0=l.charCodeAt(0);f=[['1',...c],...f.slice(1).map((r,i)=>[String(i+2),...r.map(v=>v===null?'':fEx(v))])];
+      return `<div><h3>${t}</h3>${tabla(f,`<tr><th></th>${c.map((_,i)=>`<th>${String.fromCharCode(l0+i)}</th>`).join('')}</tr>`)}</div>`}
+    if(area==='bi'){const cb=k==='ordenes'?c:['Proveedor','Ciudad','Credito'];f=[cb,...f.slice(1).map(r=>r.map(v=>v===null?'':fEx(v)))]}
+    return `<div><h3 class="mono">${area==='bi'?(k==='ordenes'?'Ordenes':'Proveedores'):k}</h3>${tabla(f)}</div>`}).join('');
+  d.dataset.area=area;
+  d.firstElementChild.innerHTML=`<div class="cab"><h2 id="dT">Datos de ejemplo</h2><button class="btn" type="button" onclick="this.closest('dialog').close()">Cerrar</button></div><p>${{excel:'Todas las fórmulas de Excel usan esta hoja. Fíjate en la letra de columna y el número de fila.',bi:'Todas las medidas usan estas tablas, unidas por Proveedor, más una tabla Calendario.',sql:'Cada ejemplo parte de estas tablas originales. Los cambios de uno no afectan a los demás.'}[area]}</p>${x}`;
+  d.showModal();
+};
+$('dDatos').onclick=e=>{if(e.target===$('dDatos'))$('dDatos').close()};
+
+/* ---- práctica ---- */
+let Q=null;
+const oculta=t=>{ // reemplaza el nombre por un espacio en blanco dentro del ejemplo
+  if(t.tipo==='Concepto'||t.tipo==='Herramienta')return null;
+  const n=t.nombre.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),fx=t.area==='excel'||t.tipo==='DAX';
+  const r=new RegExp('(?<![\\w.])'+n+(fx?'(?=\\()':'(?!\\w)'),'g');
+  return r.test(t.ejemplo)?t.ejemplo.replace(r,'____'):null;
+};
+function pregunta(t){
+  const otros=mezcla(porArea[t.area].filter(o=>o!==t)).sort((x,y)=>(y.nivel===t.nivel)-(x.nivel===t.nivel)).slice(0,3);
+  const h=oculta(t),tipos=h?['hueco','hueco','que','cual']:['que','cual'],k=tipos[Math.random()*tipos.length|0];
+  return {t,k,h,ops:mezcla([t,...otros]),r:null};
+}
+function empieza(nivel,solo){
+  const base=solo||porArea[area].filter(t=>nivel==='todos'||t.nivel===nivel);
+  Q={nivel,i:0,ps:mezcla(base).slice(0,10).map(pregunta)};pintaQ();
+}
+function pintaQ(){
+  const z=$('quiz'),p=Q.ps[Q.i],n=Q.ps.length;
+  if(!p)return fin();
+  const t=p.t,enun={hueco:`Completa el espacio: ${esc(t.caso)}`,que:`¿Para qué sirve ${esc(t.nombre)}?`,cual:'¿Qué término corresponde a esta descripción?'}[p.k];
+  z.innerHTML=`<div><div class="dos"><span>Pregunta ${Q.i+1} de ${n}</span><span>Correctas: ${Q.ps.filter(x=>x.r===x.t).length}</span></div><span class="barra"><i style="width:${(Q.i+(p.r?1:0))/n*100}%"></i></span></div>
+  <div class="preg"><p class="caso">${enun}</p>${p.k==='cual'?`<p>${esc(t.descripcion)}</p>`:''}${p.k==='hueco'?`<pre>${pinta(separa(p.h,t.area),t.area)}</pre><div><span class="rot">Resultado</span>${resultado(t)}</div>`:''}
+  <div class="ops">${p.ops.map((o,i)=>`<button type="button" data-op="${i}"${p.r?' disabled':''} class="${p.r?(o===t?'bien':o===p.r?'mal':''):''}"><b>${i+1}</b><span${p.k==='que'?'':' class="mono"'}>${esc(p.k==='que'?o.descripcion:o.nombre)}</span>${p.r&&o===t?'<em>Correcta</em>':p.r===o?'<em>Tu respuesta</em>':''}</button>`).join('')}</div>
+  ${p.r?`<div class="exp" role="status"><strong>${p.r===t?'¡Correcto!':'No es esa.'} ${esc(t.nombre)}</strong><p>${esc(t.descripcion)}</p>${p.r!==t&&p.k!=='que'?`<p>${esc(p.r.nombre)}: ${esc(p.r.descripcion)}</p>`:''}<p><b>Consejo:</b> ${esc(t.area==='excel'?consejoSep(t):t.consejo)}</p></div><div class="fila"><button class="btn pri" type="button" id="sig">${Q.i+1<n?'Siguiente':'Ver resultado'}</button></div>`:''}</div>`;
+  if(p.r)$('sig').focus({preventScroll:true});
+  const s=$('sig');if(s&&s.getBoundingClientRect().bottom>innerHeight-90)s.scrollIntoView({block:'center'});
+}
+function fin(){
+  const n=Q.ps.length,b=Q.ps.filter(p=>p.r===p.t),f=Q.ps.filter(p=>p.r!==p.t).map(p=>p.t);
+  $('quiz').innerHTML=`<h2 tabindex="-1">Tu resultado</h2><p class="nota">${b.length} de ${n}</p><p>${f.length?'Repasa estos términos y vuelve a intentarlo.':'Respondiste todo bien. Prueba con el siguiente nivel.'}</p>
+  ${f.length?`<ul class="fallos">${f.map(t=>`<li><a class="mono" href="${ruta(t)}">${esc(t.nombre)}</a><p>${esc(t.descripcion)}</p></li>`).join('')}</ul>`:''}
+  <div class="fila"><button class="btn pri" type="button" id="otra">Nueva práctica</button>${f.length?'<button class="btn" type="button" id="soloF">Practicar solo los que fallé</button>':''}</div>`;
+  $('otra').onclick=()=>{empieza(V[area].nivel);scrollTo(0,0)};if(f.length)$('soloF').onclick=()=>{empieza('todos',f);scrollTo(0,0)};
+  scrollTo(0,0);$('quiz').querySelector('h2').focus({preventScroll:true});
+}
+function responde(i){const p=Q&&Q.ps[Q.i];if(!p||p.r||!p.ops[i])return;p.r=p.ops[i];pintaQ()}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.op)responde(+b.dataset.op);else if(b.id==='sig'){Q.i++;pintaQ();scrollTo(0,0)}});
+D.addEventListener('keydown',e=>{
+  if(e.key==='Escape')cierraLado();
+  if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName)||$('dDatos').open||!area)return;
+  if(modo==='quiz'&&/^[1-4]$/.test(e.key))responde(+e.key-1);
+  if(modo==='lista'&&e.key==='/'){e.preventDefault();$('q').focus()}
+});
+
+tema();retrae();vista('excel');separador();navega();
+/* las otras secciones se preparan en segundo plano */
+setTimeout(()=>{vista('bi');vista('sql')},60);
+}
+</script>
+</body>
+</html>
